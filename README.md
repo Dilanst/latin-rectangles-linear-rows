@@ -2,44 +2,45 @@
 
 Dilan Steven Mejia
 
-Este repositorio reúne el artículo y la formalización en Lean 4 de sus resultados principales.
+This repository contains the paper and the Lean 4 formalisation of its main results.
 
-| Carpeta | Contenido |
+| Folder | Contents |
 |---|---|
-| `en/paper/` | El artículo, en inglés: fuentes LaTeX, que se compilan con XeLaTeX, las figuras con sus programas y el PDF |
-| `lean/` | El proyecto Lean 4 (Lean 4.27.0, Mathlib `a3a10db0`): fuentes, objetivos, comprobación y huellas de los enunciados |
+| `en/paper/` | The paper: LaTeX sources, which compile with XeLaTeX, the figures with the programs that generate them, and the PDF |
+| `lean/` | The Lean 4 project (Lean 4.27.0, Mathlib `a3a10db0`): sources, target theorems, checking script and statement fingerprints |
 
-## Resultados verificados
+## Verified results
 
-Las declaraciones están en el espacio de nombres `Erdos725.Articulo1`.
+The declarations are in the namespace `Erdos725.Articulo1`.
 
-| Resultado del artículo | Declaración | Archivo |
+| Result in the paper | Declaration | File |
 |---|---|---|
-| Teorema 1.1 | `teoremaA_final` | `lean/Erdos725Articulo1/ResultadosFinales.lean` |
-| Teorema 1.2 | `teoremaS_final` | `lean/Erdos725Articulo1/Lestrella.lean` |
-| Corolario 1.3 | `corolarioHM_final` | `lean/Erdos725Articulo1/ResultadosFinales.lean` |
-| Lema 6.1, prueba por la estimación estática | `casillas` | `lean/Erdos725Articulo1/ResultadosFinales.lean` |
-| Lema 6.1, prueba por inserción | `casillas_por_insercion` | `lean/Erdos725Articulo1/CasillasPorInsercion.lean` |
-| Estimación estática (L*) | `lestrella` | `lean/Erdos725Articulo1/Lestrella.lean` |
-| Desigualdad de Brégman | `bregman` | `lean/Erdos725Articulo1/Bregman.lean` |
+| Theorem 1.1 | `teoremaA_final` | `lean/Erdos725Articulo1/ResultadosFinales.lean` |
+| Theorem 1.2 | `teoremaS_final` | `lean/Erdos725Articulo1/Lestrella.lean` |
+| Corollary 1.3 | `corolarioHM_final` | `lean/Erdos725Articulo1/ResultadosFinales.lean` |
+| Lemma 6.1, proof by the static estimate | `casillas` | `lean/Erdos725Articulo1/ResultadosFinales.lean` |
+| Lemma 6.1, proof by insertion | `casillas_por_insercion` | `lean/Erdos725Articulo1/CasillasPorInsercion.lean` |
+| Static estimate (L*) | `lestrella` | `lean/Erdos725Articulo1/Lestrella.lean` |
+| Brégman's inequality | `bregman` | `lean/Erdos725Articulo1/Bregman.lean` |
 
-Los enunciados están en `lean/Erdos725Articulo1/Enunciados.lean`. Para todas estas declaraciones,
-`#print axioms` solo devuelve `propext`, `Classical.choice` y `Quot.sound`.
+The statements are in `lean/Erdos725Articulo1/Enunciados.lean`. For all these declarations,
+`#print axioms` reports only `propext`, `Classical.choice` and `Quot.sound`.
 
-## Comprobación
+## Checking
 
-Con [elan](https://github.com/leanprover/elan) instalado, desde `lean/`:
+With [elan](https://github.com/leanprover/elan) installed, run from `lean/`:
 
 ```sh
 lake exe cache get
 python3 comprobar.py
 ```
 
-`comprobar.py` compila cada fuente con los avisos tratados como errores, compara los enunciados y los
-cuatro objetivos con las huellas de `firmas.json` y consulta los axiomas de las 847 declaraciones
-públicas. Termina con la línea `Control completo: 847 consultas y 0 objetivos pendientes.`
+`comprobar.py` compiles every source with warnings treated as errors, compares the statements and the
+four target theorems with the fingerprints in `firmas.json`, and queries the axioms of the 847 public
+declarations. It ends with the line `Control completo: 847 consultas y 0 objetivos pendientes.`
+(complete check: 847 queries and no pending targets).
 
-Para repetir la comprobación del núcleo, se compila la etiqueta `v4.27.0` de
-[lean4checker](https://github.com/leanprover/lean4checker) y se ejecuta, desde `lean/`,
-`lake env <ruta>/lean4checker <módulo>` para cada módulo. Una recompilación limpia con la caché oficial
-de Mathlib reprodujo las 847 salidas de axiomas, y lean4checker aceptó los 269 módulos del proyecto.
+To repeat the kernel check, build the tag `v4.27.0` of
+[lean4checker](https://github.com/leanprover/lean4checker) and run, from `lean/`,
+`lake env <path>/lean4checker <module>` for each module. A clean rebuild with the official Mathlib
+cache reproduced all 847 axiom reports, and lean4checker accepted the 269 modules of the project.

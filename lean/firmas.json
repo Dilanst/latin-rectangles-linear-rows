@@ -1,0 +1,19 @@
+{
+  "enunciados": "14bf13c5befe282fd65ce15930bb3e00955aad37ff0fe024fac33e9834d34c4d",
+  "base": "c08a44c74860e4f8db9b3278401cd248dc7fe03f0ac3e26a3a77852d54ba5d28",
+  "objetivos": "f52b0a4822ca961fc39cabe9091d9766934e31fdbd936a4c6c30a825178925f2",
+  "seccion_original": "605ec1fc4badd854db21f3d155b20393eee318919f64c8eb37ec52119dddc63c",
+  "firmas": {
+    "teoremaS_de_Lestrella": "0503df018d953113b5fb6f04f73ef58f435de9255c88a13b718c797b5bf0fff0",
+    "corolarioHM_b_de_Lestrella": "be2230bccf2874c1be79d261c9182acbc5411295f57db628fbada24dd2646ad5",
+    "teoremaA_de_hipotesis": "8e68cf2a0c7ca9c7f31405c808e734e8e9a4837a2fb9aa60748589cad0d07e61",
+    "corolarioHM_de_hipotesis": "8c61699dd43f8d9b29b016ed7443a38901efad3f826e28ff70c7e07f0fc67952"
+  },
+  "pendientes": 0,
+  "resueltos": [
+    "teoremaS_de_Lestrella",
+    "corolarioHM_b_de_Lestrella",
+    "teoremaA_de_hipotesis",
+    "corolarioHM_de_hipotesis"
+  ]
+}

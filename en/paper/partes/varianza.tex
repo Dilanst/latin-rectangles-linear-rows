@@ -1,0 +1,70 @@
+\section{The variance of the codegrees}\label{sec:varianza}
+Let $R\in\Lat_{m,n}$ with $m\ge2$. For a row $r$, let $S_i^{-r}=S_i(R^{-r})$,
+$T_2=S_2^{-r}\setminus S_1^{-r}$, $T_1=S_1^{-r}\setminus S_2^{-r}$, and
+\[
+ \chi_r=\uno[\sigma_r(1)\in S_2^{-r}],\qquad\chi'_r=\uno[\sigma_r(2)\in S_1^{-r}],\qquad c_r=\chi_r+\chi'_r,
+ \qquad w_r=m-1-\cod(R^{-r}).
+\]
+Then $\cod(R)=\cod(R^{-r})+c_r$ and $|T_1|=|T_2|=w_r$. Since $\sigma_r(1)\notin S_1^{-r}$, we have
+$\chi_r=\uno[\sigma_r(1)\in T_2]$, and likewise $\chi'_r=\uno[\sigma_r(2)\in T_1]$. Let
+$\ell=n-m+1=d+1$, the degree of the masks $M_{R^{-r}}$.
+
+\begin{proposicion}[Variance of the codegrees]\label{prop:varianza}
+Let $c<1$. There are $n_V$ and $C$, depending only on $c$, such that for $n\ge n_V$ and $2\le m\le cn$,
+with $\tau=m/n$,
+\[
+ \bigl|\Var_{\mu_m}\cod-n\tau^2(1-\tau)^2\bigr|\le C\sqrt n,\quad
+ \bigl|\E_{\mu_m}F_R-n^3\tau^2(1-\tau)^2\bigr|\le Cn^{5/2},\quad
+ \Bigl|\E_{\mu_m}\varepsilon_R-\frac{2g^2}n\Bigr|\le\frac C{n^{3/2}} .
+\]
+The last bound also holds for $m=1$.
+\end{proposicion}
+\begin{proof}
+The constants $C$ depend only on $c$ and may change from line to line; $n$ is large.
+
+\emph{Step 1: the pair.} Let $R$ have law $\mu_m$, let $r$ be uniform in $[m]$ and independent of $R$,
+and let $R'$ be the rectangle obtained by replacing row $r$ by a uniform perfect matching $\sigma'$ of
+$M_{R^{-r}}$, independent of $\sigma_r$ given $R^{-r}$. By Lemma~\ref{lem:condicional}, given
+$(r,R^{-r})$ the rows $\sigma_r$ and $\sigma'$ are independent with the same law, so $(R,R')$ is
+exchangeable. Let $\Delta=\cod(R)-\cod(R')=c_r(\sigma_r)-c_r(\sigma')$ and
+\begin{gather*}
+ \alpha_r=\PP(\chi_r=1\mid R^{-r}),\qquad\beta_r=\PP(\chi'_r=1\mid R^{-r}),\\
+ \kappa_r=\Cov(\chi_r,\chi'_r\mid R^{-r}),\qquad\Theta_r=\ell(\alpha_r+\beta_r)-2w_r .
+\end{gather*}
+
+\emph{Step 2: the regression.} $\E[\Delta\mid R]=\frac1m\sum_r(c_r-\alpha_r-\beta_r)$. Each ordered pair
+of rows $(r,r')$ with $\sigma_r(1)=\sigma_{r'}(2)$ is counted once in $\chi_r$ and once in $\chi'_{r'}$, so
+$\sum_rc_r=2\cod(R)$; and it survives in $R^{-u}$ for the $m-2$ rows $u\notin\{r,r'\}$, so
+$\sum_r\cod(R^{-r})=(m-2)\cod(R)$ and $\sum_rw_r=m(m-1)-(m-2)\cod(R)$. Since $\ell+m-2=n-1$,
+\begin{equation}\label{eq:regresion-fila}
+ \E[\Delta\mid R]=\lamR\Bigl(\cod(R)-\frac{m(m-1)}{n-1}\Bigr)+\xi(R),\qquad
+ \lamR=\frac{2(n-1)}{m\ell},\qquad\xi(R)=-\frac1{m\ell}\sum_r\Theta_r .
+\end{equation}
+
+\emph{Step 3: the variance identity.} Let $\bar Z=\cod(R)-\E\cod$; recall that
+$\E\cod=m(m-1)/(n-1)$. By exchangeability, $\E\Delta^2=2\,\E[\bar Z\Delta]
+=2\lamR\Var\cod+2\,\E[\bar Z\xi]$. Moreover, given $(r,R^{-r})$, $\Delta$ is the difference of
+two independent copies of $c_r$, so that $\E[\Delta^2\mid r,R^{-r}]=2\Var(c_r\mid R^{-r})$. Therefore
+\begin{equation}\label{eq:identidad-B1}
+ \Var\cod=\frac1\lamR\,\E\bigl[\alpha_r(1-\alpha_r)+\beta_r(1-\beta_r)+2\kappa_r\bigr]
+ -\frac1\lamR\,\E\bigl[\bar Z\,\xi\bigr].
+\end{equation}
+
+\emph{Step 4: on the good event.} Let $\G=\G_m$ be the event of Lemma~\ref{lem:bueno}. If $R\in\G$,
+every mask $M_{R^{-r}}$ is binary, regular of degree $\ell$, and satisfies the hypotheses of
+Lemma~\ref{lem:casillas} with $(M_0,\gamma_*)$. By its part (a), applied to the cells $(1,s)$ with
+$s\in T_2$ and $(2,s')$ with $s'\in T_1$,
+\[
+ \alpha_r=\frac1\ell\sum_{s\in T_2}(1+\theta_{(1,s)}),\qquad
+ \Bigl|\alpha_r-\frac{w_r}\ell\Bigr|\le\frac{C_U}\ell,
+\]
+because $w_r\le n$; the same holds for $\beta_r$, and then $|\Theta_r|\le2C_U$ and
+$|\xi(R)|\le2C_U/\ell$. The cells $(1,s)$ and $(2,s')$ lie in distinct rows of the mask, and in
+distinct columns because $T_1\cap T_2=\emptyset$. By part (b),
+\[
+ \kappa_r=\frac1{\ell^2}\sum_{s\in T_2}\sum_{s'\in T_1}
+ \bigl[\theta_{(1,s),(2,s')}-\theta_{(1,s)}-\theta_{(2,s')}-\theta_{(1,s)}\theta_{(2,s')}\bigr],
+ \qquad|\kappa_r|\le\frac{w_r^2}{\ell^2}\cdot\frac{4C_U}n\le\frac Cn .
+\]
+Outside $\G$ we use the trivial bounds $|\Theta_r|\le2\ell+2m\le4n$, $|\xi(R)|\le4n/\ell\le4M_0$,
+$|\kappa_r|\le1$ and $|\alpha_r-w_r/\ell|\le1+M_0$.

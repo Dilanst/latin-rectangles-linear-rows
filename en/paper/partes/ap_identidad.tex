@@ -1,0 +1,85 @@
+\begin{lema}[$\delta_1=\delta_1^*$]\label{ap:d1}
+Let $\bar e=\mathsf Z+g-\rho_R-\rho_C$ be the function of~\cite[Section~H.1]{m5}. Then $\bar e=\nu+k\sigma$,
+with $\nu=kD$, and the $\delta_1$ of~\cite{m5}, computed with this $\bar e$, equals $\delta_1^*$; neither
+statement uses positivity. If $D\ge0$, then $\bar e$ is, on the support of $\nu$, the projection of $\nu$
+in $L^2(\nu)$ onto the orthogonal complement of the additive row and column functions, as
+in~\cite[Section~H.1]{m5}; this is the only statement of this section that needs $D\ge0$. Consequently
+Lemma~\ref{ap:Delta} reads $\Delta=\delta_1/k+O(k^{-2})$, which is the expansion stated
+in~\cite[Section~H.1]{m5}.
+\end{lema}
+\begin{proof}
+In matrix form $\rho_R=k\zeta'$, $\rho_C=k\zeta$ and $g=\tau_1$, so
+$\bar e_{xs}=kb_{xs}+\tau_1-k\zeta'_x-k\zeta_s=\nu_{xs}+k\sigma_{xs}$. By definition $\theta^{(1)}$ solves
+$(S_D+\Pi)\theta=-q$; since $v^\top q=0$ and $S_Dv=0$, we get $\Pi\theta^{(1)}=0$ and $S_D\theta^{(1)}=-q$,
+that is, $\sum_sD_{xs}(D_{xs}+\sigma_{xs})=0$ on every row and likewise on every column. So the weights
+$w_e=D_e(D_e+\sigma_e)$ have zero line sums, and $\sum_e\nu_e\bar e_ef_e=k^2\sum_ew_ef_e=0$ for every
+additive function $f$. If $D\ge0$, this says that $\bar e$ is orthogonal to the additive functions in
+$L^2(\nu)$; since $\bar e-\nu=k\sigma$ is additive, $\bar e$ is the projection of $\nu$, as an element of
+$L^2(\nu)$, that is, on the support of $\nu$. In matrix form,
+$\delta_1=\frac1{12}+k\bigl[\frac56\sum D^3+\frac12\sum D(D+\sigma)^2-\sum WD(D+\sigma)
+-\frac1{2k}\sum D^2+\frac12\sum D^2\pi-\sum D^2W-\frac14\sum_aq_a^2\bigr]$ with $\pi_{xs}=\sfp'_x+\sfp_s$.
+Subtracting $\delta_1^*$, the terms in $D^3$, $WD^2$ and $WD\sigma$ cancel and
+$\delta_1-\delta_1^*=k\sum_ew_e(\sigma_e-\pi_e/2+1/(2k))=0$, because the bracket is additive.
+\end{proof}
+
+\begin{proposicion}[Identification of the rook correction]\label{ap:identidad}
+For every doubly stochastic $D$ of order $k$ with $\|D-U_k\|_{\rm op}<1$,
+$\fe(kD)+\delta_1(D)=\mathfrak F(kD)-\frac1{12}=\phiT(kD)$. The proof does not use positivity: the
+identity holds for every real $D$ with unit line sums and $\|D-U_k\|_{\rm op}<1$, with $\delta_1$
+computed from $\bar e=\nu+k\sigma$ as in Lemma~\ref{ap:d1}.
+\end{proposicion}
+\begin{proof}
+To verify the identity in~\cite[Section~H.1]{m5}, apply Lemmas~\ref{ap:d1} and~\ref{ap:formas}. They give
+$\fe+\delta_1-\mathfrak F+\frac1{12}=S+k(F_1+\mathcal E_1-F_2)$,
+with $S=\frac12(t_1+2t_2+t_1^2)+\frac32\tau_1+\frac12\tau_1^2-2t_1-\tau_1t_1-t_2-\frac12j_0^2+\frac32j_0$.
+
+\emph{Scalars.} With $j_0=t_1-\tau_1$, $S=(\frac12-2+\frac32)t_1+\frac12(t_1^2+\tau_1^2-2t_1\tau_1-j_0^2)
++(\frac32-\frac32)\tau_1=0$.
+
+\emph{Cubic terms} (sums of products of three entries). The terms $-\frac13\sum(\sfP'^3+\sfP^3)$ of
+$F_1$ and $F_2$ cancel. With $W=b+Y$,
+$\frac23\sum W^3+\frac43\sum b^3-2\sum b^2W=(\frac23+\frac43-2)\sum b^3+(2-2)\sum b^2Y+2\sum bY^2
++\frac23\sum Y^3$, which is the cubic part of $F_2$.
+
+\emph{What remains} is a quadratic form in the vectors $(d,d',u,u')$, because $\zeta$ and $\zeta'$ are
+linear in $(d,d')$. Write $\sfp=d+u$, $\sfp'=d'+u'$ and collect; the terms quadratic in $(u,u')$ cancel
+between $F_1$ and $F_2$.
+\begin{itemize}
+\item \emph{Terms with $u$ or $u'$.} From $F_1-F_2$: $-\frac32(d'\cdot u'+d\cdot u)-(d'^\top\sfP'u'
++d^\top\sfP u)+d'^\top Wu+u'^\top Wd$. From $\mathcal E_1$: $\frac12(\zeta'\cdot\sfp'+\zeta\cdot\sfp)$
+gives $\frac12(d'^\top G'u'+d^\top Gu-d^\top W^\top u'-d'^\top Wu)$; $d'\cdot\sfp'+d\cdot\sfp$ gives
+$d'\cdot u'+d\cdot u$; and since $\zeta'^\top b\sfp=d'^\top W\sfp-d^\top\sfP\sfp$ and
+$\sfp'^\top b\zeta=\sfp'^\top Wd-\sfp'^\top\sfP'd'$ by~\eqref{eq:ap-rel},
+$-\frac12(\zeta'^\top b\sfp+\sfp'^\top b\zeta)$ gives
+$-\frac12(d'^\top Wu-d^\top\sfP u+u'^\top Wd-u'^\top\sfP'd')$. With $G=I+\sfP$ and $G'=I+\sfP'$, the
+coefficients of $d'\cdot u'$, $d'^\top\sfP'u'$, $d\cdot u$, $d^\top\sfP u$, $d'^\top Wu$ and $u'^\top Wd$
+are $-\frac32+\frac12+1$, $-1+\frac12+\frac12$, $-\frac32+\frac12+1$, $-1+\frac12+\frac12$,
+$1-\frac12-\frac12$ and $1-\frac12-\frac12$: all zero.
+\item \emph{The $d'd'$ block.} From $F_1-F_2$: $-\frac34I-\frac12\sfP'$. From $\mathcal E_1$:
+$-\frac12G'^2$ (from $|\zeta'|^2$), $-\frac12WW^\top=-\frac12G'\sfP'$ (from $|\zeta|^2$),
+$+G'bW^\top=G'\sfP'$ (from $-\zeta'^\top b\zeta$), $+\frac12G'$, $+I$, $+\frac12\sfP'$ (from
+$-\frac12\sfp'^\top b\zeta$) and $-\frac14I$. The sum is $\frac12(G'\sfP'-G'^2+G')=0$, since
+$G'\sfP'=G'^2-G'$.
+\item \emph{The $dd$ block.} Likewise $-\frac34I-\frac12\sfP-\frac12W^\top W-\frac12G^2+W^\top bG
++\frac12G+I+\frac12\sfP-\frac14I=\frac12(G\sfP-G^2+G)=0$.
+\item \emph{The cross block} ($d'^\top\cdot\,d$). From $F_1-F_2$: $+W$. From $\mathcal E_1$: $+G'W$
+(from $|\zeta'|^2$), $+WG$ (from $|\zeta|^2$), $-G'bG-Wb^\top W=-G'W-\sfP'W$ (from
+$-\zeta'^\top b\zeta$), and $-\frac12W$ four times (from the terms linear in $\zeta$ and $\zeta'$). The
+sum is $WG-\sfP'W-W=G'W-\sfP'W-W=0$.
+\end{itemize}
+Hence $F_1+\mathcal E_1-F_2=0$.
+\end{proof}
+\begin{observacion}[What the cancellation uses]\label{ap:comprueba}
+The proof of Proposition~\ref{ap:identidad} is symbolic, and the cancellation uses only the
+relations~\eqref{eq:ap-rel}: the terms quadratic in $(u,u')$ cancel between $F_1$ and $F_2$, and the
+coefficients of the mixed terms and the three blocks vanish as matrices. So the quadratic form vanishes
+for arbitrary vectors $(d,d',u,u')$, not only for the diagonals of $B$, $B'$, $\sfP$ and $\sfP'$.
+\end{observacion}
+\begin{corolario}[The rook predictor error estimate (T)]\label{ap:T}
+For masks of $\mathcal K$ of size $k$ above a threshold depending on the class, $g_T(M)=\phiT(kP)/k+R(M)$
+with $\phiT=\mathfrak F-\frac1{12}$ and $|R(M)|\le C/k^2$.
+\end{corolario}
+\begin{proof}
+$g_T(M)=g_T(P)=\mathcal E(P)+\Delta(P)$ by~\cite[Appendix~H, paragraph ``The G1 reduction'']{m5}; apply
+Lemmas~\ref{ap:Lestrella}, \ref{ap:Delta} and~\ref{ap:d1} and Proposition~\ref{ap:identidad}.
+\end{proof}

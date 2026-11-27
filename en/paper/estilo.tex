@@ -1,0 +1,60 @@
+\usepackage{fontspec}
+\IfFontExistsTF{texgyrepagella-regular.otf}
+  {\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,
+    ItalicFont=*-italic,BoldItalicFont=*-bolditalic]}
+  {\IfFontExistsTF{Palatino Linotype}{\setmainfont{Palatino Linotype}}{\setmainfont{Latin Modern Roman}}}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+\AtBeginDocument{\let\setminus\smallsetminus}
+\usepackage[margin=26mm]{geometry}
+\usepackage{microtype}
+\usepackage[nobottomtitles*]{titlesec}
+\renewcommand{\bottomtitlespace}{.12\textheight}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{array,booktabs,longtable}
+\usepackage{placeins}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage[unicode,colorlinks=true,linkcolor={blue!45!black},citecolor={green!35!black},
+  urlcolor={blue!55!black}]{hyperref}
+\linespread{1.05}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{0pt plus .35pt}
+\AtBeginDocument{\setlength{\abovedisplayskip}{9pt plus 2pt minus 3pt}%
+  \setlength{\belowdisplayskip}{9pt plus 2pt minus 3pt}}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=3000
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+
+\newtheorem{teorema}{Theorem}[section]
+\newtheorem{proposicion}[teorema]{Proposition}
+\newtheorem{lema}[teorema]{Lemma}
+\newtheorem{corolario}[teorema]{Corollary}
+\theoremstyle{remark}
+\newtheorem{observacion}[teorema]{Remark}
+
+\DeclareMathOperator{\per}{per}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\cod}{cod}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\fe}{\mathfrak f_{\rm e}}
+\newcommand{\fz}{\mathfrak f^{0}}
+\newcommand{\At}{\widetilde A}
+\newcommand{\Lat}{\mathcal L}
+\newcommand{\uno}{\mathbf 1}
+\newcommand{\G}{\mathcal G}
+\newcommand{\lamL}{\lambda_{\rm L}}
+\newcommand{\lamR}{\lambda_{\rm r}}
+\newcommand{\phiT}{\phi_{\rm T}}
+\newcommand{\K}{\mathsf C}
+\newcommand{\Dg}{\mathcal D}
+\DeclareMathOperator{\dg}{dg}
+\newcommand{\Kh}{\widehat{\mathsf C}}
+\newcommand{\sfP}{\mathsf P}
+\newcommand{\sfp}{\mathsf p}

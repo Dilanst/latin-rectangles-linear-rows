@@ -1,0 +1,56 @@
+\section{One row}\label{sec:fila}
+\subsection{Notation and exact identities}\label{sec:identidades}
+Let $n\ge2$ and $0\le m<n$. An $m\times n$ Latin rectangle $R$ is a list of permutations
+$\sigma_1,\dots,\sigma_m$ of $[n]$, where $\sigma_r(i)$ is the symbol in row $r$ and column $i$, such
+that $\sigma_r(i)\ne\sigma_{r'}(i)$ if $r\ne r'$. Let $\Lat_{m,n}$ be the set of these rectangles,
+$L_{m,n}=|\Lat_{m,n}|$, $L_{0,n}=1$, and let $\mu_m$ be the uniform law on $\Lat_{m,n}$. For
+$R\in\Lat_{m,n}$:
+\begin{itemize}
+\item $S_i=\{\sigma_r(i):r\le m\}$ is the set of symbols of column $i$; $A=A_R$ is the $n\times n$
+matrix with $A_{is}=1$ if $s\in S_i$ and $A_{is}=0$ otherwise; $J$ is the all-ones matrix and $U=J/n$;
+\item $M_R=J-A$ is the residual mask, $P_R=M_R/(n-m)$, $b=P_R-U$, $B=b^\top b$ and $B'=bb^\top$;
+\item $\tau=m/n$, $d=n-m$ and $g=\tau/(1-\tau)=m/d$;
+\item $X_{ii'}=|S_i\cap S_{i'}|-m^2/n$ ($i\ne i'$), $F_R=\sum_{i\ne i'}X_{ii'}^2$, $\varepsilon_R=\tr B^2$;
+\item $D_m=n!\,(1-\tau)^ne^{g/2}$ and $Y_R=\log(\per M_R/D_m)$.
+\end{itemize}
+Two independent uniform $m$-subsets of $[n]$ have expected intersection size $m^2/n$. Under $\mu_m$ the
+expected codegree of two distinct columns is $m(m-1)/(n-1)$.
+\begin{lema}[Exact identities]\label{lem:identidades}
+For every $R\in\Lat_{m,n}$:
+\begin{enumerate}
+\item[(a)] $L_{m+1,n}/L_{m,n}=\E_{\mu_m}\per M_R$ and $\At_{k,n}=\prod_{m<k}D_m$. Hence
+\[
+ \log\frac{L_{k,n}}{\At_{k,n}}=\sum_{m<k}\log\E_{\mu_m}e^{Y_R}.
+\]
+\item[(b)] $b=-(A-mU)/d$, $b\uno=0$ and $b^\top\uno=0$; $b_{is}=-1/n$ if $s\in S_i$ and $b_{is}=g/n$
+otherwise.
+\item[(c)] $B'_{ii}=g/n$ and $B'_{ii'}=X_{ii'}/d^2$ if $i\ne i'$. Hence $\tr B=g$ and
+$\varepsilon_R=g^2/n+F_R/d^4$.
+\item[(d)] $\sum_{i,s}b_{is}^3=\tau(g^2-1)/n$ and $b_{is}^2=g^2/n^2+(1-g^2)A_{is}/n^2$.
+\item[(e)] $\|b\|_{\rm op}\le g$ and $\|b\|_{\rm op}^4\le\varepsilon_R$.
+\item[(f)] $\sum_{i'\ne i}|S_i\cap S_{i'}|=m(m-1)$ for every $i$, and the diagonal entries of $B^2$ and
+of $B'^2$ are at most $\bar\delta=g^2/n^2+2g^3/((1-\tau)n)$.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+(a) A rectangle with $m+1$ rows is a pair $(R,\sigma)$ with $R\in\Lat_{m,n}$ and $\sigma$ a permutation
+such that $\sigma(i)\notin S_i$ for all $i$; there are $\per M_R$ such permutations. Moreover
+$\prod_{m<k}(1-m/n)=(n)_k/n^k$ and $\sum_{m<k}m/(n-m)=n(H_n-H_{n-k})-k$.
+
+(b) $P_R-U=J/d-J/n-A/d=(mU-A)/d$. The rows and the columns of $A$ sum to $m$, because every symbol
+appears once in each row of $R$, in distinct columns.
+
+(c) Since $AU=UA^\top=mU$ and $U^2=U$, we have $(A-mU)(A-mU)^\top=AA^\top-m^2U$, and
+$(AA^\top)_{ii'}=|S_i\cap S_{i'}|$. On the diagonal, $(m-m^2/n)/d^2=g/n$. The same computation with
+$A^\top A$ gives $B$, with the codegrees of the symbols; and $\tr B^2=\tr B'^2$.
+
+(d) There are $nm$ entries equal to $-1/n$ and $nd$ entries equal to $g/n$, and $dg=m$.
+
+(e) If $x\perp\uno$, then $bx=-Ax/d$, and $A$ is a sum of $m$ permutation matrices, so
+$\|Ax\|\le m\|x\|$. Moreover $\|b\|^4=\|B\|^2\le\tr B^2$, because $B$ is positive semidefinite.
+
+(f) Every symbol of $S_i$ appears in $m-1$ other columns. Since $|S_i\cap S_{i'}|\le m$,
+$\sum_{i'\ne i}X_{ii'}^2\le\sum_{i'\ne i}|S_i\cap S_{i'}|^2+(n-1)(m^2/n)^2\le
+m^2(m-1)+m^4/n\le2m^3$. Hence $(B'^2)_{ii}=g^2/n^2+\sum_{i'\ne i}X_{ii'}^2/d^4\le\bar\delta$. For $B^2$
+the argument is the same, with the roles of columns and symbols exchanged.
+\end{proof}

@@ -1,0 +1,38 @@
+\subsection{The static permanent estimate \texorpdfstring{$(L^*)$}{(L*)}}
+\label{ap:sec-estatica}
+\begin{proposicion}[(F3) and the remainder]\label{ap:F3}
+Let $\kappa=(c_1+1)/\log r_0$ and $N=\lceil\kappa\sqrt K\rceil$. There is $K_0(M_0,\gamma)$ such that, for
+every $D$ of the class with $K\ge K_0$ and every $s\in[1-\delta,1+\delta]$,
+\[
+ \mathcal W_b(s)-1-\frac{\mathfrak f(s)}K=-\frac56\sum_a\K_{aa}(s)^3+\sum_{m\le N}f_m^{(2)}(s)+E_3(s),
+ \qquad|E_3(s)|\le\frac{28\Lambda^3}{K^3},
+\]
+where $\mathfrak f(s)/K=-\frac34\sum_a\K_{aa}(s)^2+\sum_{a,a'}\bigl(\frac12\K_{aa}\K_{aa'}\K_{a'a'}
++\frac13\K_{aa'}^3\bigr)(s)$, and \textup{(F4)} of Lemma~\ref{ap:F4} holds.
+\end{proposicion}
+\begin{proof}
+A diagram with $p$ pairs has total order $m\ge p\ge j+1$, so $f_m$ contains only excesses $j\le m-1$, and
+$\mathcal W_b(s)=1+\sum_{j=1}^{N-1}\sum_{m\le N}f_m^{(j)}+\sum_{m>N}f_m$. The class of excess one, summed
+over all orders (it converges absolutely by Lemma~\ref{ap:clases}), consists of one line of degree four,
+$-\frac34\sum_a\K_{aa}^2$, and two distinct lines of degree three,
+$\sum_{a\ne a'}(\frac13\K_{aa'}^3+\frac12\K_{aa}\K_{aa'}\K_{a'a'})$; extending the last sum to $a=a'$
+subtracts $\frac56\sum_a\K_{aa}^3$. Hence
+$E_3=\sum_{j=3}^{N-1}\sum_{m\le N}f_m^{(j)}+\sum_{m>N}f_m-\sum_{m>N}f_m^{(1)}$. The first sum is at most
+$(3\Lambda/K)^3$ by Lemma~\ref{ap:clases}, as soon as $N\le K/(2e\Lambda)$; the second, by
+Lemma~\ref{ap:cola} and the choice of $\kappa$, at most $(4/\gamma)e^{c_2-\sqrt K}$; the third,
+$\frac12r_0^{-N}\Lambda/K$. For $K\ge K_0$ the last two add up to less than $\Lambda^3/K^3$.
+\end{proof}
+
+\begin{lema}[$(L^*)$ in the whole class]\label{ap:Lestrella}
+There are $K_1$ and $C_1$, depending only on $(M_0,\gamma)$, such that for $K\ge K_1$
+\[
+ \Bigl|\mathcal E(D)-\frac{\fe(KD)}K\Bigr|\le\frac{C_1}{K^2},\qquad
+ \fe=\mathfrak f(1)+\frac{h''(1)}{2h(1)},\qquad|\fe|\le C_1 ,
+\]
+where $\mathcal E(D)=\log(K^K\per D/K!)+\frac12\log\det(I-B)$.
+\end{lema}
+\begin{proof}
+\input{partes/lstar_promedio}
+\end{proof}
+In~\cite[Appendix~H, paragraph ``The static estimate $(L^*)$'']{m5} the last step is the sentence ``the
+expansion with third and fourth moments of order $O(K^{-2})$ gives''.

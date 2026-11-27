@@ -1,0 +1,48 @@
+\section{The Hasheminezhad--McKay scale: proof of Corollary~\ref{cor:hm}}\label{sec:hm}
+Recall the expression $R'_{k,n}$ of~\eqref{eq:Rprima}, which is the case of
+\cite[Conjecture~1.2]{hm} with one factor of density $1-k/n$ and $k$ factors of density $1/n$
+\cite[Section~4]{hm}. Let
+\[
+ \alpha(\tau)=\frac1{2(1-\tau)}-\frac1{6(1-\tau)^2}-\frac14 .
+\]
+\begin{lema}[Comparison of the two normalisations]\label{lem:normalizaciones}
+Let $c<1$, $n\ge2$ and $1\le k\le cn$.
+\begin{enumerate}
+\item[(a)] Exactly,
+\[
+ \log\frac{\At_{k,n}}{R'_{k,n}}=\sum_{i<k}\sum_{r<n}\log\Bigl(1-\frac r{n(n-i)}\Bigr)
+ +\tfrac12\bigl[n(H_n-H_{n-k})-k\bigr]-\frac{k(n-1)}2\log\Bigl(1-\frac1n\Bigr).
+\]
+\item[(b)] $\log(\At_{k,n}/R'_{k,n})=\frac1n\sum_{i<k}\alpha(i/n)+O(k/n^2)$, with a constant that
+depends only on $c$.
+\item[(c)] If $k\le n/4$, then $\log(\At_{k,n}/R'_{k,n})=\dfrac k{12n}+\dfrac{k^2}{12n^2}+O\Bigl(\dfrac
+k{n^2}+\dfrac{k^3}{n^3}\Bigr)$, with an absolute constant.
+\item[(d)] For $0\le\tau<1$,
+\begin{equation}\label{eq:doceavo}
+ \alpha(\tau)+\psi(\tau)=\tfrac1{12}.
+\end{equation}
+\end{enumerate}
+\end{lema}
+\begin{proof}
+(a) In $\At_{k,n}/R'_{k,n}$ the factors $(n!)^k$ cancel. What remains is the quotient
+\[
+ \frac{(n^2)!}{(n(n-k))!\,((n)_k)^n\,n^{kn}}
+\]
+times the exponential factor of $\At_{k,n}$ and $(1-1/n)^{-k(n-1)/2}$. Grouping the $kn$ factors of
+$(n^2)!/(n(n-k))!$ into $k$ blocks, block $i$ is $\prod_{r<n}(n(n-i)-r)$, and
+$((n)_k)^nn^{kn}=\prod_{i<k}(n(n-i))^n$.
+
+(b) Let $N_i=n(n-i)\ge(1-c)n^2$. Since $r/N_i\le1/((1-c)n)$,
+\[
+ \sum_{r<n}\log\Bigl(1-\frac r{N_i}\Bigr)=-\frac{n(n-1)}{2N_i}-\frac{(n-1)n(2n-1)}{12N_i^2}
+ +O\Bigl(\frac{n^4}{N_i^3}\Bigr)=-\frac{n-1}{2(n-i)}-\frac n{6(n-i)^2}+O(n^{-2}).
+\]
+Summing over $i$ and adding $\frac12n(H_n-H_{n-k})=\sum_{i<k}\frac n{2(n-i)}$ leaves
+$\sum_{i<k}[\frac1{2(n-i)}-\frac n{6(n-i)^2}]+O(k/n^2)$. Finally,
+$-\frac k2-\frac{k(n-1)}2\log(1-\frac1n)=-\frac k{4n}+O(k/n^2)$.
+
+(c) For $i<k\le n/4$, $\frac1n\alpha(i/n)=\frac1{12n}+\frac i{6n^2}+O(i^2/n^3)$; sum over $i$.
+
+(d) $\alpha+\psi=\dfrac{3(1-\tau)-1-\tau(1-2\tau)}{6(1-\tau)^2}-\dfrac14
+=\dfrac{2(1-\tau)^2}{6(1-\tau)^2}-\dfrac14=\dfrac1{12}$.
+\end{proof}

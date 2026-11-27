@@ -1,0 +1,90 @@
+\section{Introduction}\label{sec:intro}
+A $k\times n$ Latin rectangle is a $k\times n$ array in which every row is a permutation of
+$[n]=\{1,\dots,n\}$ and no column contains a symbol twice. Let $L_{k,n}$ be the number of such arrays.
+For fixed $k$ there are exact formulas: $L_{2,n}$ is $n!$ times the number of derangements of $[n]$,
+the enumeration of three-row rectangles goes back to Jacob~\cite{jacob} and Riordan~\cite{riordan},
+and for every fixed $k$ the sequence $(L_{k,n})_{n\ge k}$ satisfies a linear recurrence with polynomial
+coefficients~\cite{gessel}. McKay and Wanless~\cite{mw} give $L_{k,n}$ for all $k\le n\le11$, through
+the number of reduced rectangles. Stones~\cite{stones} surveys these formulas, the known bounds and the
+asymptotic results.
+
+Erdős Problem 725~\cite{bloom} asks for an asymptotic formula for $L_{k,n}$. Erdős and
+Kaplansky~\cite{ek} proved that $L_{k,n}\sim e^{-\binom k2}(n!)^k$ for $k=o((\log n)^{3/2-\epsilon})$.
+Yamamoto~\cite{yamamoto} and Stein~\cite{stein} extended the range, and Godsil and McKay~\cite{gm}
+proved that
+\[
+ L_{k,n}\sim(n!)^k\Bigl(\frac{(n)_k}{n^k}\Bigr)^n\Bigl(1-\frac kn\Bigr)^{-n/2}e^{-k/2}
+ \qquad\text{for }k=o(n^{6/7}),
+\]
+where $(n)_k=n(n-1)\cdots(n-k+1)$. Li~\cite{li} recently proved that this formula holds for all
+$k=o(n)$ and, more precisely, that for $k\le K(n)=o(n)$
+\begin{equation}\label{eq:li}
+ \Bigl|\log\frac{L_{k,n}}{\At_{k,n}}\Bigr|\le C\,\frac{k^2}{n^2},\qquad
+ \At_{k,n}=(n!)^k\Bigl(\frac{(n)_k}{n^k}\Bigr)^{n}\exp\Bigl\{\tfrac12\bigl[n(H_n-H_{n-k})-k\bigr]\Bigr\},
+\end{equation}
+where $H_j$ is the $j$th harmonic number. The introduction of~\cite{li} also discusses an earlier
+announcement, in slides of Wormald, of a formula due to Leckey, Liebenau and Wormald for
+$k=o(n/\log^3n)$. Li explains why his argument
+does not reach positive density: the permanent approximation he uses requires the occupied part of the
+matrix to have line norm $o(n)$ \cite[Section~8]{li}. For $k=cn$ with $c>0$, the permanent inequalities
+of Egorychev and Falikman~\cite{egorychev,falikman}, of Schrijver~\cite{schrijver} for regular bipartite
+graphs and of Brégman~\cite{bregman}, conjectured by Minc~\cite{minc}, give bounds that leave an
+uncertainty factor $e^{O(n\log n)}$.
+
+\paragraph{Results.} Let $\fz(\tau)=-\tau(1+\tau)/(6(1-\tau)^2)$, $g(\tau)=\tau/(1-\tau)$ and
+\[
+ \psi(\tau)=\fz(\tau)+\tfrac12g(\tau)^2=-\frac{\tau(1-2\tau)}{6(1-\tau)^2},\qquad
+ \varphi(x)=\int_0^x\psi(\tau)\,d\tau=\frac16\Bigl[\frac1{1-x}+3\log(1-x)-1+2x\Bigr].
+\]
+\begin{teorema}[Linear range]\label{teo:A}
+Let $0<c<1$. There are constants $n_A$ and $C_A$, depending only on $c$, such that for $n\ge n_A$ and
+$1\le k\le cn$,
+\[
+ \Bigl|\log\frac{L_{k,n}}{\At_{k,n}}-\frac1n\sum_{m<k}\psi\Bigl(\frac mn\Bigr)\Bigr|
+ \le C_A\,\frac k{n^{3/2}}\qquad\text{and}\qquad
+ \Bigl|\log\frac{L_{k,n}}{\At_{k,n}}-\varphi\Bigl(\frac kn\Bigr)\Bigr|\le C_A\,\frac k{n^{3/2}} .
+\]
+In particular, if $k=\lfloor cn\rfloor$ then
+$L_{k,n}=\At_{k,n}\,e^{\varphi(c)}\bigl(1+O(n^{-1/2})\bigr)$.
+\end{teorema}
+The function $\varphi$ satisfies $\varphi(x)=-x^2/12+O(x^4)$ as $x\to0$; it is negative and decreasing
+on $(0,\frac12]$, with $\varphi(\frac12)=\frac13-\frac12\log2$, and it tends to $+\infty$ as $x\to1$.
+Thus at positive density the ratio $L_{k,n}/\At_{k,n}$ converges to the explicit constant
+$e^{\varphi(c)}$, which differs from $1$ except at the single zero of $\varphi$ in $(\frac12,1)$.
+
+In the sublinear range, the main term of Theorem~\ref{teo:A} dominates its error term when
+$k/\sqrt n\to\infty$. The next theorem shows that the coefficient of $k^2/n^2$ is $-1/12$ whenever
+$k\to\infty$ and $k=o(n)$, refining Li's bound~\eqref{eq:li}. Let $\Phi_n(k)=\frac1n\sum_{m<k}\fz(m/n)$.
+\begin{teorema}[Sublinear refinement]\label{teo:S}
+There are absolute constants $n_S$ and $C_S$ such that for $n\ge n_S$ and $1\le k\le n/4$,
+\[
+ \Bigl|\log\frac{L_{k,n}}{\At_{k,n}}-\Phi_n(k)\Bigr|\le C_S\Bigl(\frac k{n^2}+\frac{k^3}{n^3}\Bigr)
+ \qquad\text{and}\qquad
+ \Bigl|\log\frac{L_{k,n}}{\At_{k,n}}+\frac{k(k-1)}{12n^2}\Bigr|
+ \le C_S\Bigl(\frac k{n^2}+\frac{k^3}{n^3}\Bigr).
+\]
+If $k\to\infty$ with $k=o(n)$, then
+$\log(L_{k,n}/\At_{k,n})=-\dfrac{k^2}{12n^2}\bigl(1+O(1/k+k/n)\bigr)$.
+\end{teorema}
+
+Hasheminezhad and McKay~\cite[Conjecture~1.2]{hm} proposed an expression $R'$ for the number of
+factorisations of a complete bipartite graph into spanning semiregular factors of given densities, and
+conjectured that it is asymptotically exact when the number of factors is small compared with the number
+of vertices. For Latin rectangles it reads
+\begin{equation}\label{eq:Rprima}
+ R'_{k,n}=\frac{\bigl((n)_k\bigr)^{2n}\,((n-k)n)!\,(n!)^k}{(n^2)!}\,\Bigl(1-\frac1n\Bigr)^{k(n-1)/2}.
+\end{equation}
+In their Figure~1 they plot $L_{k,n}/R'_{k,n}$ for $n=10$ and $11$ against $x=k/(n-1)$, together with the
+line $1+x/12$, and they observe that the ratio seems to converge to a continuous function $f(x)$ for fixed
+$x$, so that their conjecture corresponds to $f(0)=1$. They do not propose a formula for $f$.
+\begin{corolario}[The Hasheminezhad--McKay scale]\label{cor:hm}
+\begin{enumerate}
+\item[(a)] Let $0<c<1$. For $n\ge n_A$ and $1\le k\le cn$,
+$\bigl|\log(L_{k,n}/R'_{k,n})-k/(12n)\bigr|\le C\,k/n^{3/2}$, with $C$ depending only on $c$.
+\item[(b)] For $n\ge n_S$ and $1\le k\le n/4$,
+$\bigl|\log(L_{k,n}/R'_{k,n})-k/(12n)\bigr|\le C\,(k/n^2+k^3/n^3)$, with $C$ absolute.
+\end{enumerate}
+In particular, if $k/n\to x\in[0,1)$ then $L_{k,n}/R'_{k,n}\to e^{x/12}$.
+\end{corolario}
+Hence the function $f$ exists on $[0,1)$ and equals $e^{x/12}$, and the line $1+x/12$ of~\cite{hm} is its
+tangent at the origin.

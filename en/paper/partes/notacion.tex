@@ -1,0 +1,64 @@
+
+\subsection{Notation}\label{sec:notacion}
+Table~\ref{tab:notacion} lists the symbols that appear in more than one section and where each one is
+defined. Symbols used inside a single proof are not listed. The proof of Lemma~\ref{lem:phiT} and
+Appendix~\ref{app:pruebas} follow the notation of~\cite{m5}, fixed where it is used.
+
+{\small\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{@{}L{.27\linewidth}L{.68\linewidth}@{}}
+\toprule Symbol & Meaning\\ \midrule
+\endfirsthead
+\multicolumn{2}{@{}l}{\emph{Table~\ref{tab:notacion}, continued}}\\ \toprule Symbol & Meaning\\ \midrule
+\endhead
+\bottomrule
+\caption{Symbols used in more than one section.}\label{tab:notacion}
+\endlastfoot
+\(L_{k,n},\ \Lat_{m,n},\ \mu_m\) & Number of \(k\times n\) Latin rectangles; set of \(m\times n\) Latin
+rectangles, with \(L_{m,n}=|\Lat_{m,n}|\); uniform law on \(\Lat_{m,n}\)
+(Section~\ref{sec:identidades}).\\
+\(k,\ m,\ c\) & Number of rows of the rectangles counted; number of rows of a rectangle to which a row
+is added, \(m<k\); bound \(k\le cn\) with \(c<1\). In Section~\ref{sec:base}, \(k\) is the size of a
+mask.\\
+\(\At_{k,n},\ H_j,\ (n)_k\) & Li's normalisation~\eqref{eq:li}; \(j\)th harmonic number; falling factorial
+\(n(n-1)\cdots(n-k+1)\).\\
+\(R'_{k,n},\ f\) & Expression of Hasheminezhad and McKay~\eqref{eq:Rprima}; limit of
+\(L_{k,n}/R'_{k,n}\) at density \(x\), equal to \(e^{x/12}\) (Corollary~\ref{cor:hm}).\\
+\(\fz,\ \psi,\ \varphi,\ \Phi_n\) & \(\fz(\tau)=-\tau(1+\tau)/(6(1-\tau)^2)\), \(\psi=\fz+\frac12g^2\),
+\(\varphi(x)=\int_0^x\psi\) and \(\Phi_n(k)=\frac1n\sum_{m<k}\fz(m/n)\) (Section~\ref{sec:intro}).\\
+\(\tau,\ d,\ g\) & \(\tau=m/n\), \(d=n-m\) and \(g=\tau/(1-\tau)=m/d\), for a rectangle with \(m\)
+rows.\\
+\(S_i,\ A_R,\ J,\ U\) & Set of symbols of column \(i\); incidence matrix of the rectangle; all-ones
+matrix; \(U=J/n\). In Section~\ref{sec:base}, \(U_K\) has all entries \(1/K\).\\
+\(M_R,\ P_R,\ b,\ B,\ B'\) & Residual mask \(J-A_R\); its scaling \(P_R=M_R/(n-m)\); \(b=P_R-U\);
+\(B=b^\top b\); \(B'=bb^\top\).\\
+\(\cod,\ X_{ii'},\ F_R,\ \varepsilon_R\) & Codegree \(|S_1\cap S_2|\) of columns \(1\) and \(2\);
+\(X_{ii'}=|S_i\cap S_{i'}|-m^2/n\); \(F_R=\sum_{i\ne i'}X_{ii'}^2\);
+\(\varepsilon_R=\tr B^2=g^2/n+F_R/d^4\).\\
+\(D_m,\ Y_R,\ W_R,\ \eta_R\) & \(D_m=n!\,(1-\tau)^ne^{g/2}\); \(Y_R=\log(\per M_R/D_m)\);
+\(W_R=-\frac12\log\det(I-B)-\frac12\tr B\); \(\eta_R=Y_R-\fz(\tau)/n\) (Lemma~\ref{lem:filas}).\\
+\(\rho,\ \Gamma,\ G,\ t,\ t_2\) & \(\rho=\|b\|_{\rm op}\), \(\Gamma=(1-\rho^2)^{-1}\), \(G=(I-B)^{-1}\),
+\(t=\tr(B^2G)\) and \(t_2=\tr(B^2G^2)\) (Lemma~\ref{lem:fe}).\\
+\(\mathsf Q,\ \mathcal E,\ \fe,\ \K\) & Doubly stochastic matrix of order \(K\) in \((L^*)\); the quantity
+that \((L^*)\) estimates; its coefficient; the matrix \(\K=B_0(I+B_0)^{-1}\) of~\eqref{eq:f1}
+(Section~\ref{sec:base}).\\
+\(\mathcal K(w_0,w_1,M_0,\gamma),\ k_H\) & Class of masks with weights in \(\{0\}\cup[w_0,w_1]\), scaling
+with entries at most \(M_0/k\) and \(\|P-U_k\|_{\rm op}\le1-\gamma\); its threshold
+(Section~\ref{sec:base}).\\
+\(L_T,\ g_T,\ \phiT,\ \mathfrak F\) & Rook predictor of~\cite{m5}; its error \(\log\per M-L_T(M)\);
+coefficient of (T); functional of~\cite[Section~H.1]{m5} (Lemma~\ref{lem:phiT}; \(L_T\) is recalled in
+Section~\ref{ap:sec-punto}).\\
+\(M_e,\ M_{ef},\ p,\ \pi^T_{ef},\ \mathsf G\) & Minors without the lines of the cells \(e\), and \(e\)
+and \(f\); rook stationary point; two-cell ratio; Green matrix (Section~\ref{sec:base}; the last three
+only in the second proof).\\
+\(\ell,\ \theta_e,\ \theta_{ef}\) & Degree of a regular mask, and relative errors for one and two cells
+(Lemma~\ref{lem:casillas}). In Section~\ref{sec:varianza}, \(\ell=n-m+1\).\\
+\(\Dg_h,\ \nu(R),\ \lamL\) & Digraph of Li's path switchings; Li's count; coefficient of the
+regression~\eqref{eq:regresion-li} (Section~\ref{sec:li}).\\
+\(M_0,\ \gamma_*,\ a_c,\ \G_m,\ n_G\) & From Section~\ref{sec:bueno} on, \(M_0=1/(1-c)\);
+\(\gamma_*=1-2^{-1/4}\); \(a_c=\frac12(1-c)^2\); the good event and its threshold.\\
+\(R^{-r},\ \chi_r,\ \chi'_r,\ c_r,\ w_r\) & Rectangle without row \(r\), and the quantities that compare
+\(R\) with \(R^{-r}\) (Section~\ref{sec:varianza}).\\
+\(\lamR,\ \xi,\ \bar Z\) & Coefficient and error of the regression~\eqref{eq:regresion-fila} of the pair
+that resamples a row; \(\bar Z=\cod-\E\cod\).\\
+\(\alpha(\tau)\) & Function of Lemma~\ref{lem:normalizaciones}, with \(\alpha+\psi=\frac1{12}\).\\
+\end{longtable}}

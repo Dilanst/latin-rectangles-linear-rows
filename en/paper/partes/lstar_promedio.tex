@@ -1,0 +1,67 @@
+Let $T\sim\Gamma(K+1,1)$, $s=K/T$, $u=s-1$ and $I=[1-\delta,1+\delta]$.
+All bounds below are uniform for the class $(M_0,\gamma)$.
+By \textup{(F1)} of Lemma~\ref{ap:F12},
+\[
+ Y:=\frac{\E\,\mathcal R_b(s)}{h(1)}
+   =\frac{K^K\per D}{K!}\det(I-B)^{1/2}.
+\]
+We first estimate $Y$. On $I$, Lemma~\ref{ap:orden} bounds the diagonal cubic
+term in Proposition~\ref{ap:F3} by $2K(\kappa_0/K)^3$ before its factor $5/6$.
+Lemma~\ref{ap:clases} bounds the truncated excess-two sum by
+$\tfrac12(2\Lambda/K)^2$. With $H(z)=h(z)/h(1)$, \textup{(F2)} now gives
+\[
+ \frac{\mathcal R_b(s)}{h(1)}
+ =H(s)\bigl(1+\mathfrak f(s)/K+O(K^{-2})\bigr),\qquad s\in I .
+\]
+For the complement, apply Lemma~\ref{ap:F4} to $D$ and to $U_K$,
+for which $\mathcal R_0=1$. Since $h(1)\ge1$, increasing the threshold
+in $K$ gives, for some $c>0$ depending only on the class,
+\[
+ \PP(s\notin I)+\E\bigl[|\mathcal R_b(s)|/h(1)\,;\ s\notin I\bigr]
+ =O(e^{-cK}).
+\]
+
+To bound the Taylor coefficients uniformly, use the branch
+\[
+ \log H(z)=\frac12\sum_{j\ge1}\frac{z^{2j}-1}{j}\tr(B^j).
+\]
+Here $\tr B=\sum_{i,l}D_{il}^2-1\le M_0$ and
+$\tr(B^j)\le M_0(1-\gamma)^{2j-2}$. As $q(1-\gamma)<1$, the series
+is absolutely and uniformly bounded on $|z|\le q$, and so is $H$.
+The entry bound $\kappa_0/K$ and absolute row sum bound $\kappa_1$
+of Lemma~\ref{ap:orden}, inserted in the three sums defining
+$\mathfrak f$ in Proposition~\ref{ap:F3}, give
+$|\mathfrak f(z)|\le\kappa_0^2(3/2+5\kappa_1/3)$ on the same disk.
+Cauchy's estimate, with $q-(1+\delta)\ge\gamma/4$, therefore bounds
+the first four derivatives of $H$ and the first two of $H\mathfrak f$ on $I$.
+Taylor's formula gives, for $s\in I$,
+\[
+ \frac{\mathcal R_b(s)}{h(1)}
+ =1+a_1u+a_2u^2+a_3u^3+
+ \frac{\mathfrak f(1)+d_1u}{K}
+ +O\bigl(u^4+u^2/K+K^{-2}\bigr),
+ \qquad a_2=\frac{h''(1)}{2h(1)} .
+\]
+All four coefficients $a_1,a_2,a_3,d_1$ are bounded in the class.
+
+For $1\le m\le K$, integration against the gamma density gives
+$\E s^m=K^m(K-m)!/K!$. In particular, for $K\ge4$,
+\[
+ \E u=0,\qquad \E u^2=\frac1{K-1},\qquad
+ \E u^3=\frac4{(K-1)(K-2)},\qquad
+ \E u^4=\frac{3(K+6)}{(K-1)(K-2)(K-3)} .
+\]
+For $K\ge16$ the same formula gives $\E s^8\le2^7$.
+Thus $\E|u|^{2m}$ is bounded for $0\le m\le4$, and Cauchy--Schwarz gives
+$\E[|u|^m\,;\ s\notin I]=O(e^{-cK/2})$. We may use the displayed signed
+moments when integrating the Taylor polynomial on $I$. Its cubic term
+contributes $O(K^{-2})$, as does the mean of the remainder. Using the
+exterior estimate for $\mathcal R_b$ and $1/(K-1)=1/K+O(K^{-2})$ yields
+\[
+ Y=1+\frac{\mathfrak f(1)+a_2}{K}+O(K^{-2}).
+\]
+The numerator is $\fe(KD)$ and is uniformly bounded by the disk estimates.
+Equivalently, twice $a_2$ is $\tr J+2\tr(J^2)+(\tr J)^2$ for
+$J=B(I-B)^{-1}$, by two differentiations of $\log H$ at $1$.
+Increase the class threshold until $|Y-1|\le1/2$. Then $Y>0$ and
+$\mathcal E(D)=\log Y=(Y-1)+O((Y-1)^2)$, giving the claimed bound.

@@ -1,0 +1,88 @@
+\subsection{Expansion of the rook predictor correction \texorpdfstring{$\Delta$}{Delta}}\label{ap:sec-delta}
+For $D$ doubly stochastic of order $k$, let, as in~\cite[Appendix~H, paragraph ``The G1 reduction'']{m5},
+$\Delta(D)=g_T(D)-\mathcal E(D)=-L_T(D)+\log(k!/k^k)-\frac12\log\det(I-b^\top b)$, where $L_T(D)$ is
+computed at the rook point of $D$ regarded as a mask with weights $w_e=D_e$. Let
+$S_D=\sum_eD_ea_ea_e^\top$, $\mathsf G_D=(S_D+\Pi)^{-1}$, $q_a=\sum_{e\in a}D_e^2$,
+$\theta^{(1)}=-\mathsf G_Dq$, $\sigma_e=a_e^\top\theta^{(1)}$ and $\mathsf G_D(e,e)=a_e^\top\mathsf G_Da_e$.
+Since $S_D+\Pi=I+B_0+\frac1{2k}\uno\uno^\top$ and $B_0\uno=0$, Sherman--Morrison gives
+$\mathsf G_D=I-\K-\frac1{4k}\uno\uno^\top$. Define
+\[
+ \delta_1^*(D)=\frac1{12}+k\Bigl[\frac43\sum_eD_e^3-\frac12\sum_eD_e\sigma_e^2
+ +\frac12\sum_e\bigl(D_e\sigma_e+2D_e^2\bigr)\bigl(\mathsf G_D(e,e)-2\bigr)-\frac14\sum_aq_a^2\Bigr].
+\]
+\begin{lema}[The expansion of $\Delta$]\label{ap:Delta}
+There are $k_\Delta$ and $C_\Delta$, depending only on $(M_0,\gamma)$, such that for every $D$ of the
+class $(M_0,\gamma)$ with $k\ge k_\Delta$, $|\Delta(D)-\delta_1^*(D)/k|\le C_\Delta/k^2$ and
+$|\delta_1^*(D)|\le C_\Delta$.
+\end{lema}
+\begin{proof}
+Let $p$ be the rook point of $D$ (Lemma~\ref{ap:Hclase}), $\theta\perp v$ its potential,
+$s_e=a_e^\top\theta$, $t_e=D_ee^{s_e}$, $\tau_e=t_e(1-4t_e)^{-1/2}$, and put
+\[
+ \varpi_e=p_e-D_e-D_es_e,\qquad d_e=\tau_e-D_e,\qquad
+ \omega(u)=\tfrac12\log(1-2u)-2\log(1-u)-u .
+\]
+\emph{Step 1: an exact identity.} By~\cite[proof of Theorem~H.7, Step~3]{m5},
+$H_T(p)=\sum_e\log(1-p_e)-\sum_a\theta_a$. Since $b\uno=0=b^\top\uno$, $b$ maps $\uno^\perp$ into
+itself; let $\sigma_1(b),\dots,\sigma_{k-1}(b)$ be the singular values of its restriction to
+$\uno^\perp$, so that $\det(I-b^\top b)=\prod_i(1-\sigma_i(b)^2)$. The eigenvalues of $S_D+\Pi$ are
+$2$ (on $\uno$), $1$ (on $v$) and $1\pm\sigma_i(b)$ for $i<k$, so $\det(S_D+\Pi)=2\det(I-b^\top b)$; and
+$\det(S_T+\Pi)=\operatorname{pdet}S_T$.
+Since $\sum_ep_e=k$ and $\frac12\log(1-2u)-2\log(1-u)=\omega(u)+u$,
+$-L_T(D)=\sum_a\theta_a+\sum_e\omega(p_e)+k+\frac12\log\det(S_T+\Pi)-\frac12\log(4\pi k)$. With
+$E=S_T-S_D=\sum_ed_ea_ea_e^\top$, so that $\det(S_T+\Pi)/\det(S_D+\Pi)=\det(I+\mathsf G_DE)$, and
+Stirling's formula with remainder~\cite[\S5.11]{dlmf},
+$\log(k!/k^k)=-k+\frac12\log(2\pi k)+\frac1{12k}+\eta_k$ with $-\frac1{360k^3}\le\eta_k\le0$,
+\[
+ \Delta(D)=\sum_a\theta_a+\sum_e\omega(p_e)+\tfrac12\log\det(I+\mathsf G_DE)+\frac1{12k}+\eta_k .
+\]
+The line masses give $\sum_{e\in a}D_es_e=-\varpi(a)$, with $\varpi(a)=\sum_{e\in a}\varpi_e$; summing over
+the $2k$ lines, $\sum_a\theta_a=\sum_eD_es_e=-\sum_e\varpi_e$. Hence
+\begin{equation}\label{eq:ap-Delta}
+ \Delta(D)=-\sum_e\varpi_e+\sum_e\omega(p_e)+\tfrac12\log\det(I+\mathsf G_DE)+\frac1{12k}+\eta_k .
+\end{equation}
+\emph{Step 2: sizes.} By Lemma~\ref{ap:Hclase}, $|s_e|\le C/k$ and $D_e,p_e\le C/k$. From
+$u(t)=t+t^2+2t^3+O(t^4)$, $\tau(t)=t+2t^2+6t^3+O(t^4)$ and $\omega(u)=-\frac23u^3+O(u^4)$,
+\begin{align*}
+ \varpi_e&=\tfrac12D_es_e^2+D_e^2+2D_e^2s_e+2D_e^3+O(k^{-4}),\\
+ d_e&=D_es_e+\tfrac12D_es_e^2+2D_e^2+4D_e^2s_e+6D_e^3+O(k^{-4}),\qquad
+ \omega(p_e)=-\tfrac23D_e^3+O(k^{-4}).
+\end{align*}
+There are at most $k^2$ cells, so the remainders add up to $O(k^{-2})$. By Lemma~\ref{ap:orden},
+$|(\mathsf G_D-I)_{ab}|\le(\kappa_0+\frac14)/k$ and
+$\|\mathsf G_D\|_{\infty\to\infty}\le\frac32+\kappa_1$; and $\|\mathsf G_D\|_{\rm op}\le1/\gamma$, since
+$S_D+\Pi\ge\gamma$ as in the proof of Lemma~\ref{ap:Hclase}.
+
+\emph{Step 3: the determinant.} $E$ is symmetric, with $E_{ab}=d_e=O(k^{-2})$ off the diagonal and
+$E_{aa}=\sum_{e\in a}d_e=O(k^{-1})$, so $\|E\|_{\rm op}\le C/k$ and $\|E\|_F^2\le C/k$. With
+$Y=\mathsf G_DE$, $\|Y\|_{\rm op}\le C/(\gamma k)$ and $\|Y\|_F\le\|\mathsf G_D\|_{\rm op}\|E\|_F$.
+For every square matrix,
+$|\tr Y^m|\le\|Y^{m-2}\|_{\rm op}\|Y^2\|_{S_1}\le\|Y\|_{\rm op}^{m-2}\|Y\|_F^2$ (Hölder's
+inequality for Schatten norms~\cite{bhatia}), which is at most $(C/k)^{m-1}$; so
+$\log\det(I+Y)=\tr Y-\frac12\tr Y^2+O(k^{-2})$. Writing $\mathsf G_D=I+H_1$ with $|(H_1)_{ab}|\le C/k$,
+\[
+ \tr Y^2=\tr E^2+2\tr(H_1E^2)+\tr(H_1EH_1E)=\sum_aE_{aa}^2+O(k^{-2}),
+\]
+because $\tr E^2=\sum_aE_{aa}^2+2\sum_ed_e^2$; $|\tr(H_1E^2)|$ is at most
+$(C/k)\sum_c(\sum_a|E_{ac}|)^2\le C/k^2$; and $|\tr(H_1EH_1E)|\le\|H_1\|_F^2\|E\|_{\rm op}^2\le C/k^2$.
+Moreover
+\[
+ \tr Y=\sum_ed_e\,\mathsf G_D(e,e)=2\sum_ed_e+\sum_ed_e(\mathsf G_D(e,e)-2),\qquad
+ \mathsf G_D(e,e)-2=O(1/k).
+\]
+
+\emph{Step 4: the sum.} Since $\sum_eD_es_e=-\sum_e\varpi_e$,
+$\sum_ed_e=-\sum_e\varpi_e+\sum_e[\frac12D_es_e^2+2D_e^2+4D_e^2s_e+6D_e^3]+O(k^{-2})$, and
+$E_{aa}=-\varpi(a)+2q_a+O(k^{-2})=q_a+O(k^{-2})$. Substituting in~\eqref{eq:ap-Delta}, the terms in
+$\sum D_e^2$ and in $\sum D_e^2s_e$ cancel, the coefficient of $\sum D_e^3$ is $-4-\frac23+6=\frac43$
+and that of $\sum D_es_e^2$ is $-1+\frac12=-\frac12$:
+\[
+ \Delta(D)=\frac1{12k}+\frac43\sum_eD_e^3-\frac12\sum_eD_es_e^2
+ +\frac12\sum_e(D_es_e+2D_e^2)(\mathsf G_D(e,e)-2)-\frac14\sum_aq_a^2+O(k^{-2}).
+\]
+\emph{Step 5: from $s$ to $\sigma$.} $(S_D+\Pi)\theta=-\varpi(\cdot)$, so
+$\theta=-\mathsf G_D\varpi(\cdot)$, and $\|\theta-\theta^{(1)}\|_\infty$ is at most
+$\|\mathsf G_D\|_{\infty\to\infty}\max_a|\varpi(a)-q_a|\le C/k^2$. Replacing
+$s_e$ by $\sigma_e$ in the two sums costs $O(k^{-2})$. Each term of $\delta_1^*$ is bounded by a constant
+of the class.
+\end{proof}

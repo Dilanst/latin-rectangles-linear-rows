@@ -1,0 +1,85 @@
+\begin{proof}
+Fix $M_0,\gamma$. Take $N_2,A$ from Lemma~\ref{ap:nucleos}, with $A$ bounding the change of
+the centered entries there. Next take $N_D,E_D$ for the class $(M_0,\gamma)$, and $N_Q,E_Q$
+for $(2M_0,\gamma/2)$. In the first class $|\mathcal E(X)|\le E_D/j$ for order $j\ge N_D$,
+and in the second $|\mathcal E(X)|\le E_Q/j$ for $j\ge N_Q$.
+These bounds follow from $(L^*)$ and the uniform bound on $\fe(jX)$ in Lemma~\ref{ap:Lestrella}.
+With $C_A=2(1+2\sqrt{M_0}/\gamma)^2$ as in Lemma~\ref{ap:escala}, set
+\begin{align*}
+ H&=8M_0C_A, & N_0&=\max\{176M_0C_A^2,2H\},\\
+ C_{\det}&=(2A+64M_0)(1+16M_0/\gamma), &
+ C_{\rm pot}&=8H^2+4M_0H+4M_0,\\
+ E&=4+C_{\rm pot}+\tfrac12 C_{\det}+2E_Q+E_D, &
+ N&=\max\{N_2,N_D,N_Q+4,\lceil N_0\rceil\}.
+\end{align*}
+Take $n_U=\max\{N,\lceil E\rceil\}$ and $C_U=2E$; note that $N\ge4$.
+
+Let $n\ge n_U$. For a support cell we have $\ell>0$. The matrix $D=M/\ell$ is doubly
+stochastic, has entries at most $M_0/n$, and satisfies the required spectral bound.
+Delete the row and column of $e$, or the rows and columns of $e,f$ in (b). Write $r=1,2$,
+respectively, $k=n-r$, and $D^0$ for the retained submatrix of $D$. Then $k\ge N_Q$,
+$k\ge r$ and $n\le2k$. Lemma~\ref{ap:escala} gives the doubly stochastic scaling
+$Q_{ij}=e^{z_i+y_j}D^0_{ij}$ with $|z_i|,|y_j|\le4rM_0C_A/n\le H/n$,
+since $n\ge88rM_0C_A^2$. By uniqueness of this scaling, Lemma~\ref{ap:nucleos} gives
+\[
+ Q_{ij}\le2M_0/k,\qquad \|Q-U_k\|_{\rm op}\le1-\gamma/2,\qquad
+ |(Q-U_k)_{ij}-(D-U_n)^0_{ij}|\le A/n^2 .
+\]
+Here the superscript $0$ restricts to the same rows and columns in both cases of the lemma.
+
+\emph{Scaling factors.} Put $L=\sum_i z_i+\sum_j y_j$ and $X=\sum_{ij}D^0_{ij}$.
+If $w$ is the mass in the intersection of the deleted rows and columns, then $0\le w\le r^2M_0/n$.
+The deleted columns have total mass $r$, of which $r-w$ lies in retained rows. Thus $k-X=r-w$.
+Write $S=\sum_{ij}D^0_{ij}(z_i+y_j)$. Each retained line has deficit at most $rM_0/n$, so
+$|S-L|\le2k(H/n)(rM_0/n)$. Since $2H/n\le1$, the inequality
+$|e^u-1-u|\le2u^2$ gives $|k-X-S|\le8X(H/n)^2$ on summing $Q_{ij}$.
+Using $X\le k\le n$ yields
+\[
+ |L-r|\le (8H^2+2rM_0H+r^2M_0)/n\le C_{\rm pot}/n,\qquad
+ \per Q=e^L\per D^0 .
+\]
+The last equality follows term by term in the permanent.
+
+\emph{Determinants.} Let $b=D-U_n$, $c=Q-U_k$, and extend $c$ by zeros on the deleted
+lines to an $n$ by $n$ matrix $\widetilde c$. For a matrix $v$ put
+$B_0(v)=\bigl(\begin{smallmatrix}0&v\\v^\top&0\end{smallmatrix}\bigr)$.
+Set $B_t=(1-t)B_0(b)+tB_0(\widetilde c)$ for $0\le t\le1$ and $V_t=(I+B_t)^{-1}$.
+The endpoint norms are at most $1-\gamma/2$, as is $\|B_t\|_{\rm op}$. The entries of $B_t$
+are bounded in modulus by $4M_0/n$ since $n\le2k$. Hence the symmetric inverse $V_t$ has
+absolute row and column sums at most $R=1+16M_0/\gamma$. Indeed, $V_t=I-B_tV_t$,
+$\|V_t\|_{\rm op}\le2/\gamma$, and the Euclidean norm of each row of $B_t$ is at most
+$\sqrt{2n}\,4M_0/n$. Cauchy--Schwarz gives the claimed sum bound.
+The entries of $\dot B_t$ are at most $A/n^2$ in modulus if both indices are retained
+and at most $8M_0/n$ everywhere. In Jacobi's formula each of the $2r$ deleted indices
+can occur as a row or a column. Thus
+\[
+ \left|\frac{d}{dt}\log\det(I+B_t)\right|
+ =|\tr(V_t\dot B_t)|\le R\bigl(2nA/n^2+2(2r)\,8M_0/n\bigr)\le C_{\det}/n .
+\]
+The gap makes $I+B_t$ positive definite. Block elimination gives
+$\det(I+B_0(v))=\det(I-v^\top v)$, and extending $c$ by zeros contributes only unit
+factors. Integration therefore gives $|d_Q-d_D|\le C_{\det}/n$, where
+$d_Q=\log\det(I-c^\top c)$ and $d_D=\log\det(I-b^\top b)$.
+
+\emph{The two permanent ratios.} For $\alpha_j=j!/j^j$, the difference
+$\log\alpha_j-\log\alpha_{j+1}=j\log(1+1/j)$ lies between $1-1/(j+1)$ and $1$.
+Summing over $k\le j<n$ gives $|\log\alpha_k-\log\alpha_n-r|\le r/k\le4/n$.
+The doubly stochastic matrices $D,Q$ have positive permanents by the Birkhoff decomposition,
+and $\per D^0=e^{-L}\per Q>0$. The definition of $\mathcal E$ gives the exact difference
+\begin{align*}
+ t:=\log\per D^0-\log\per D
+ &= (\log\alpha_k-\log\alpha_n-r)-(L-r)\\
+ &\quad-\tfrac12(d_Q-d_D)+\mathcal E(Q)-\mathcal E(D).
+\end{align*}
+Here $|\mathcal E(Q)|\le E_Q/k\le2E_Q/n$ and $|\mathcal E(D)|\le E_D/n$.
+The two terms of size $r$ cancel, so $|t|\le E/n\le1$ and $|e^t-1|\le2E/n$.
+Homogeneity of the permanent gives both ratios with the original degree,
+\[
+ \frac{\per M_e}{\per M}=\frac{e^{t_e}}{\ell},\qquad
+ \frac{\per M_{ef}}{\per M}=\frac{e^{t_{ef}}}{\ell^2},
+\]
+where $t_e,t_{ef}$ are the respective values of $t$. Taking $\theta_e=e^{t_e}-1$
+and $\theta_{ef}=e^{t_{ef}}-1$ proves the bounds. Deleting the prescribed cells
+gives a bijection from matchings containing them to matchings of the corresponding minor.
+Dividing the two counts by $\per M$ gives the stated probabilities.
+\end{proof}

@@ -1,0 +1,36 @@
+\subsection{Factorisation of the permanent}\label{sec:filas}
+\begin{lema}[Row factorisation]\label{lem:filas}
+Let $M_0\ge1$, $0<\gamma\le1$ and $n\ge K_0(M_0,\gamma)$. Let $R\in\Lat_{m,n}$ with $1/(1-\tau)\le M_0$
+and $\rho=\|b\|_{\rm op}\le1-\gamma$. Then
+\[
+ Y_R=W_R+\frac{\fe(nP_R)}n+r_R,\qquad W_R=-\tfrac12\log\det(I-B)-\tfrac12\tr B,\qquad
+ |r_R|\le\frac{C_{\mathcal E}}{n^2},
+\]
+and $\frac14\varepsilon_R\le W_R\le\frac\Gamma4\varepsilon_R$. Consequently
+$\eta_R:=Y_R-\fz(\tau)/n$ satisfies
+\begin{equation}\label{eq:eta}
+ \Bigl(\frac14-\frac{C_3}n\Bigr)\varepsilon_R-\frac{C_{\mathcal E}}{n^2}\le\eta_R\le
+ \Bigl(\frac\Gamma4+\frac{C_3}n\Bigr)\varepsilon_R+\frac{C_{\mathcal E}}{n^2},
+ \qquad \frac{g^2}n\le\varepsilon_R=\frac{g^2}n+\frac{F_R}{d^4}\le\rho^2g .
+\end{equation}
+\end{lema}
+\begin{proof}
+Since $\per P_R=\per M_R/d^n$, we have $\log\per M_R=\log(n!(1-\tau)^n)-\frac12\log\det(I-B)+
+\mathcal E(P_R)$ and, as $\tr B=g$, $Y_R=W_R+\mathcal E(P_R)$. By hypothesis $P_R$ satisfies the
+conditions of $(L^*)$, which gives $r_R$. For an eigenvalue $\lambda\in[0,\rho^2]$ of $B$,
+$\lambda^2/2\le-\log(1-\lambda)-\lambda\le\lambda^2/(2(1-\lambda))$; summing over the eigenvalues gives
+the bounds for $W_R$. Lemma~\ref{lem:fe} gives $|\fe-\fz|\le C_3\varepsilon_R$.
+\end{proof}
+
+\begin{observacion}[Why an average is needed]\label{obs:determinista}
+For $m\le n/4$, Lemma~\ref{lem:entrada}(a) and~\eqref{eq:eta} hold for every $R$, with absolute
+constants, and $\varepsilon_R\le\rho^2g\le g^3$. This gives the deterministic bound
+$|Y_R+m/(6n^2)|\le C(m^3/n^3+n^{-2})$ and, summing over $m<k$,
+$|\log(L_{k,n}/\At_{k,n})+k(k-1)/(12n^2)|\le C(k/n^2+k^4/n^3)$ for $k\le n/4$, which determines the
+constant, with relative error $o(1)$, only when $k\to\infty$ and $k=o(\sqrt n)$. The bound
+$\varepsilon_R\le g^3$ is attained up to a constant by the block rectangles of
+Lemma~\ref{lem:entrada}(c) with $m\ge2$, for which $F_R$ is of order $nm^3$; for $m=1$, $F_R=(n-1)/n$
+for every $R$. With this argument one cannot go further without averaging over $R$: by
+Proposition~\ref{prop:li}, the mean of $F_R$ is
+$O(nm^2)$.
+\end{observacion}

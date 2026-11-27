@@ -1,0 +1,64 @@
+\subsection{Concentration}
+Li's pair has an exact linear regression and jumps bounded by one. This is what Stein's method of
+exchangeable pairs~\cite{stein86}, in Chatterjee's form for concentration inequalities, requires.
+
+\begin{lema}[Chatterjee]\label{lem:chatterjee}
+Let $(X,X')$ be an exchangeable pair of random variables with values in a finite set, let $F$ be an
+antisymmetric function, $F(x,x')=-F(x',x)$, and let
+\[
+ f(X)=\E[F(X,X')\mid X],\qquad
+ v(X)=\tfrac12\,\E\bigl[\,|(f(X)-f(X'))\,F(X,X')|\;\big|\;X\bigr].
+\]
+If $v(X)\le C_0$ always, then $\E f(X)=0$ and $\PP(|f(X)|\ge t)\le2\exp(-t^2/(2C_0))$ for all
+$t\ge0$.
+\end{lema}
+\begin{proof}
+This is the case $B=0$ of \cite[Theorem~1.5]{chatterjee}; we include the short proof. By antisymmetry
+and exchangeability, $\E f(X)=\E F(X,X')=0$. Let $\mathsf m(\theta)=\E e^{\theta f(X)}$. Then
+\[
+ \mathsf m'(\theta)=\E\bigl[F(X,X')e^{\theta f(X)}\bigr]
+ =\tfrac12\,\E\bigl[F(X,X')\bigl(e^{\theta f(X)}-e^{\theta f(X')}\bigr)\bigr].
+\]
+Since $|e^a-e^b|\le\frac12|a-b|(e^a+e^b)$, and since $|F(X,X')|\,|f(X)-f(X')|$ is symmetric,
+\[
+ |\mathsf m'(\theta)|\le\frac{|\theta|}2\,\E\bigl[\,|F(X,X')|\,|f(X)-f(X')|\,e^{\theta f(X)}\bigr]
+ =|\theta|\,\E\bigl[v(X)e^{\theta f(X)}\bigr]\le C_0|\theta|\,\mathsf m(\theta).
+\]
+Hence $\log\mathsf m(\theta)\le C_0\theta^2/2$, and Markov's inequality with $\theta=\pm t/C_0$ gives
+both tails.
+\end{proof}
+
+\begin{proposicion}[Concentration of the codegrees]\label{prop:concentracion}
+Let $1\le m<n$ and $d=n-m$. Under $\mu_m$, for all $t\ge0$,
+\[
+ \mu_m\bigl(|\cod-\E\cod|\ge t\bigr)\le2\exp\Bigl(-\frac{(n-1)\,t^2}{m\,d}\Bigr).
+\]
+Consequently:
+\begin{enumerate}
+\item[(a)] $\E(\cod-\E\cod)^4\le4\,(md/(n-1))^2\le n^2$ and $\E X_{12}^4\le9n^2$;
+\item[(b)] $\E F_R^2\le9n^6$;
+\item[(c)] if $m\le cn$ with $c<1$, then $\E\varepsilon_R^2\le C_\varepsilon/n^2$ with
+$C_\varepsilon=2c^4/(1-c)^4+18/(1-c)^8$.
+\end{enumerate}
+\end{proposicion}
+\begin{proof}
+Let $(R,R')$ be the pair of Proposition~\ref{prop:li}, $Z=\cod(R)$, $Z'=\cod(R')$ and
+$F(R,R')=(Z-Z')/\lamL$, which is antisymmetric. By~\eqref{eq:regresion-li},
+$f(R)=\E[F\mid R]=Z-\E Z$. Since $|Z-Z'|\le1$,
+\[
+ v(R)=\frac1{2\lamL}\,\E\bigl[(Z-Z')^2\mid R\bigr]\le\frac1{2\lamL}=\frac{md}{2(n-1)} .
+\]
+Lemma~\ref{lem:chatterjee} with $C_0=1/(2\lamL)$ gives the tail bound.
+
+(a) $\E f^4=\int_0^\infty4t^3\,\PP(|f|\ge t)\,dt\le8\int_0^\infty t^3e^{-\lamL t^2}dt=4/\lamL^2$, and
+$md/(n-1)\le n^2/(4(n-1))\le n/2$. Moreover $X_{12}=f-md/(n(n-1))$ with $md/(n(n-1))\le\frac12$, and
+$(x+y)^4\le8(x^4+y^4)$. (b) By the Cauchy--Schwarz inequality,
+$F_R^2\le n(n-1)\sum_{i\ne i'}X_{ii'}^4$, and by the symmetry between columns
+$\E F_R^2\le n^2(n-1)^2\,\E X_{12}^4$. (c) $\varepsilon_R=g^2/n+F_R/d^4$ with $g\le c/(1-c)$ and
+$d\ge(1-c)n$, so that $\varepsilon_R^2\le2g^4/n^2+2F_R^2/d^8$.
+\end{proof}
+\begin{observacion}
+The inequality needs no assumption on $m$ and uses no permanents. At positive density its scale is the
+right one: the factor $md/(n-1)$ in the exponent and the variance, which by
+Proposition~\ref{prop:varianza} is of order $m^2d^2/n^3$, differ by the bounded factor $\tau(1-\tau)$.
+\end{observacion}

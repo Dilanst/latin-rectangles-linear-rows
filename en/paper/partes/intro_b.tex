@@ -1,0 +1,53 @@
+
+\paragraph{Attributions.} The normalisation $\At_{k,n}$ is Li's, and so are the exchangeable pair by
+path switching and its two exact consequences, the linear regression of the codegree and the formula
+for its variance~\cite[Section~4]{li}; we reproduce them, with proof, in Proposition~\ref{prop:li}.
+The concentration inequality is Chatterjee's~\cite{chatterjee}. The expression $R'$ and the reference
+line $1+x/12$ are due to Hasheminezhad and McKay~\cite{hm}. The permanent estimates for the main
+proofs are the static estimate $(L^*)$ of~\cite{m5} and the stability of the class under minors.
+Both are set out in Section~\ref{sec:base} and proved in Appendix~\ref{app:pruebas}.
+The estimate (T) for the rook predictor and the insertion estimates of
+\cite[Theorem~H.7 and Corollary~H.8]{m5} give a second proof of Lemma~\ref{lem:casillas}.
+The paper proves the following: the concentration
+of the codegrees (Proposition~\ref{prop:concentracion}), obtained by applying Chatterjee's inequality
+to Li's pair; the fact that, for every $c<1$, the residual mask has a spectral gap with very high
+probability (Lemma~\ref{lem:bueno}); the asymptotic value of the variance of the codegrees
+(Proposition~\ref{prop:varianza}); Theorems~\ref{teo:A} and~\ref{teo:S}, and Corollary~\ref{cor:hm}.
+
+\paragraph{Method.} Section~\ref{sec:reinas} explains which methods come from our papers on the
+$n$-queens problem and how they are adapted. The number of ways to add a row to a rectangle $R$ with
+$m$ rows is the permanent of
+its residual mask, the binary matrix that records which symbols are still missing in each column. This
+matrix is $(n-m)$-regular, so its permanent is positive by Kőnig's theorem~\cite{konig}; in
+particular, every Latin rectangle can be completed to a Latin square, a theorem of M.~Hall~\cite{hall}.
+The static estimate $(L^*)$ of~\cite{m5} gives the permanent of a doubly
+stochastic matrix with entries $O(1/n)$ and a spectral gap with relative error $O(n^{-2})$, with no
+assumption that the occupied part is small. For a residual mask, the error in approximating the coefficient
+of $(L^*)$ by $\fz(m/n)$ is controlled by $F_R$, the sum of squared deviations of column codegrees from
+$m^2/n$ (Lemmas~\ref{lem:fe} and~\ref{lem:filas}). For a uniform rectangle the gap holds with very high
+probability. We estimate the mean of $F_R$ with additive error $O_c(n^{5/2})$ uniformly for $2\le m\le cn$,
+giving relative error $o(1)$ at fixed positive density. We also bound the second moment of $F_R$.
+
+The gap and the bound on the second moment follow from concentration of the codegrees. Li's pair has an
+exact linear regression and jumps bounded by one, as required by Chatterjee's version~\cite{chatterjee}
+of Stein's method of exchangeable pairs~\cite{stein86}. For the mean
+of $F_R$ we use a second exchangeable pair: one row is replaced by a uniform perfect matching of the
+mask left by the other rows. Applying $(L^*)$ to the mask and its scaled minors gives the probabilities
+of one and two cells of such a matching with relative error $O(1/n)$. This suffices for the
+regression. When $m$ is proportional to $n$, the variance
+of a codegree turns out to be asymptotically that of the intersection of two independent random
+$m$-subsets of $[n]$.
+
+For $k\le n/4$ every residual mask has a gap, deterministically, and Li's bound for the second moment
+suffices; this gives Theorem~\ref{teo:S}, which depends on~\cite{m5} only through $(L^*)$.
+
+\paragraph{Organisation.} Section~\ref{sec:base} recalls the statements of~\cite{m5} that we use.
+Section~\ref{sec:fila} treats one row: exact identities, the gap, the value of the coefficient and the
+factorisation of the permanent. Section~\ref{sec:li} reproduces Li's pair and proves the concentration.
+Section~\ref{sec:bueno} defines the good event. Sections~\ref{sec:casillas} and~\ref{sec:varianza}
+compute the variance of the codegrees. Section~\ref{sec:teoremaA} proves Theorem~\ref{teo:A},
+Section~\ref{sec:sublineal} proves Theorem~\ref{teo:S}, and Section~\ref{sec:hm} proves
+Corollary~\ref{cor:hm}. Section~\ref{sec:abiertos} lists what remains open.
+Section~\ref{sec:formal} describes the Lean verification of the two main theorems, their corollary
+and the two proofs of Lemma~\ref{lem:casillas}. Appendix~\ref{app:pruebas} gives the permanent
+estimates in the order listed in its opening guide.

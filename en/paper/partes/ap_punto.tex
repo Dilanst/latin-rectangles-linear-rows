@@ -1,0 +1,67 @@
+\subsection{The rook stationary point}\label{ap:sec-punto}
+\noindent\emph{For the proof by insertion.}\par
+Here $M$ is a mask of size $k$ with weights $w_e$, $P$ its doubly stochastic scaling, $a_e$ the incidence
+vector of the cell $e$, $v=(\uno_R,-\uno_C)$ and $\Pi=vv^\top/(2k)$, as in~\cite[Section~H.4]{m5}. At the
+rook point $p$ of $M$, let $\tau_e=p_e(1-p_e)/(1-2p_e)$ and $S_T=\sum_e\tau_ea_ea_e^\top$. Hypothesis (H)
+with constants $(C_p,\gamma_A)$ asks for $p_e\le C_p/k$ on every cell and
+$\lambda_{\min}(S_T+\Pi)\ge\gamma_A$. Recall from~\cite[Appendix~H, paragraph ``The G1 reduction'']{m5}
+that $g_T(M)=\log\per M-L_T(M)$, where
+\begin{gather*}
+ L_T(M)=H_T(p)-\tfrac12\sum_e\log\frac{1-2p_e}{(1-p_e)^2}-\tfrac12\log\operatorname{pdet}S_T
+ +\tfrac12\log(4\pi k),\\
+ H_T(p)=\sum_e\bigl[-p_e\log(p_e/w_e)+(1-p_e)\log(1-p_e)\bigr],
+\end{gather*}
+and $\operatorname{pdet}S_T$ is the product of the positive eigenvalues of $S_T$.
+\begin{lema}[The rook point in the class]\label{ap:Hclase}
+Let the scaling $P$ of $M$ belong to the class $(M_0,\gamma)$. Let $K_0'=1+(1+1.5\sqrt{M_0})/\gamma$ and
+$k\ge k'=\max(11K_0'^2M_0,\,34K_0'M_0)$. Then the rook point $p$ of $M$ (unit line sums,
+$0<p_e<\frac12$, $p_e(1-p_e)=w_ee^{z_i+y_j}$) exists, is unique, and satisfies
+\[
+ p_e\le\frac{3M_0}{2k},\qquad\Bigl|\frac{p_e}{P_e}-1\Bigr|\le\frac{7K_0'M_0}k,\qquad
+ \lambda_{\min}(S_T+\Pi)\ge0.88\,\gamma .
+\]
+That is, $M$ satisfies \textup{(H)} with $(C_p,\gamma_A)=(\frac32M_0,0.88\gamma)$. Since
+$K_0'\le K_{\mathcal K}$, the threshold $k'$ is smaller than $k_{\mathcal K}=\max(31K_{\mathcal K}^2M_0,
+45K_{\mathcal K}M_0)$ of~\cite[Theorem~H.7]{m5}.
+\end{lema}
+\begin{proof}
+The rook point does not change when rows and columns are rescaled, so we may take the weights $P_e$.
+For $\theta\in\mathbb R^{2k}$ let $s_e=a_e^\top\theta$, $t_e=P_ee^{s_e}$, let $u(t)$ be the small root of
+$u(1-u)=t$, and let $\Phi(\theta)_a=\sum_{e\in a}u(t_e)-1$ and $\widehat F(\theta)=\Phi(\theta)+\Pi\theta$.
+Since $\Phi\perp v$, a zero of $\widehat F$ is a zero of $\Phi$ with $\theta\perp v$. Let
+$\epsilon=M_0/k\le\frac1{119}$ (because $K_0'\ge\frac72$).
+
+\emph{On the ball $\|\theta\|_\infty\le\frac1{16}$}: $t_e\le\epsilon e^{1/8}\le0.0096$, hence
+$u(t)\le1.01\,t$, $\tau(t):=t(1-4t)^{-1/2}\le1.02\,t$ and $d\tau/d\sigma=\tau(1+2t/(1-4t))\le1.02\,\tau$
+along $t\mapsto te^\sigma$. Note that $\partial u(t_e)/\partial\theta_a=\tau(t_e)$ for $a\ni e$, so
+$D\Phi(\theta)=S(\theta):=\sum_e\tau(t_e)a_ea_e^\top$.
+
+\emph{The initial datum.} Since $u-t=u^2$ and the lines of $P$ sum to one,
+$\Phi(0)_a=\sum_{e\in a}u(P_e)^2\le1.03\sum_{e\in a}P_e^2\le1.03\,\epsilon$.
+
+\emph{The derivative at $0$.} $D\widehat F(0)=S(0)+\Pi$, with $S(0)\ge S_P:=\sum_eP_ea_ea_e^\top$ in the
+sense of quadratic forms. The eigenvalues of $S_P$ are $1\pm\sigma_i(P)$; on $v^\perp$ we have
+$S_P\ge\gamma$, and $\Pi v=v$; hence $\lambda_{\min}(S(0)+\Pi)\ge\gamma$. The line masses
+$m_a=\sum_{e\in a}\tau(P_e)$ lie in $[1,1.02]$ and $\bar\tau=\max_e\tau(P_e)\le1.02\,\epsilon$. The
+argument of~\cite[proof of Theorem~H.7, Step~2]{m5} then gives
+$\|(S(0)+\Pi)^{-1}\|_{\infty\to\infty}\le1+(1+\sqrt{2k\bar\tau\max_am_a})/\gamma\le K_0'$.
+
+\emph{The Lipschitz constant.} Each row of $D\Phi(\theta)-D\Phi(\theta')$ has absolute sum at most
+$2\sum_{e\in a}|\tau_e-\tau_e'|\le2\cdot1.02\cdot1.16\sum_{e\in a}P_e\cdot2\|\theta-\theta'\|_\infty\le
+5\|\theta-\theta'\|_\infty$, because $|s_e-s_e'|\le2\|\theta-\theta'\|_\infty$ and $\tau\le1.16P_e$ on the
+ball.
+
+\emph{Conclusion.} We use the Newton--Kantorovich theorem in the supremum norm, in the form used
+in~\cite[proof of Theorem~H.7, Step~4]{m5}, which holds in every Banach space: if
+$\|D\widehat F(0)^{-1}\|\le\beta_0$, $\|D\widehat F(0)^{-1}\widehat F(0)\|\le\eta_1$, $D\widehat F$ is
+$L$-Lipschitz on the ball of radius $2\eta_1$ and $\beta_0L\eta_1\le\frac12$, then $\widehat F$ has a zero
+in that ball. This follows from~\cite[Theorem~1]{fs}, applied on the closed ball of radius $2\eta_1$
+with the Lipschitz constant $\beta_0L$ for $D\widehat F(0)^{-1}D\widehat F$, because the radius
+$t_*=(1-\sqrt{1-2\beta_0L\eta_1})/(\beta_0L)$ given there is at most $2\eta_1$. Here $\beta_0=K_0'$,
+$\eta_1\le1.03K_0'\epsilon$ and $L=5$; as $\beta_0L\eta_1\le5.15K_0'^2M_0/k\le\frac12$, there is a zero
+$\theta^*$ with $\|\theta^*\|_\infty\le2\eta_1\le2.06K_0'M_0/k\le0.061<\frac1{16}$. Then
+$|s_e|\le4.12K_0'M_0/k\le0.1212$; $p_e=u(t_e)\le1.01e^{0.1212}P_e\le1.15P_e\le\frac32M_0/k$; and
+$p_e/P_e=e^{s_e}/(1-p_e)$ gives the second bound. Finally $\tau_e\ge t_e\ge e^{-0.1212}P_e$, so
+$S_T\ge0.885\,S_P$ and $\lambda_{\min}(S_T+\Pi)\ge0.885\gamma$. Uniqueness is the strict convexity of
+the dual function on $v^\perp$ (Step~3 of the same proof).
+\end{proof}

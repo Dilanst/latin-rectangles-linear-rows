@@ -1,0 +1,32 @@
+\begin{abstract}
+Let $L_{k,n}$ be the number of $k\times n$ Latin rectangles, and let $\At_{k,n}$ be Li's refined form of
+the Godsil--McKay formula. We prove that for every fixed $c<1$ and all $1\le k\le cn$,
+\[
+ \log\frac{L_{k,n}}{\At_{k,n}}=\varphi\Bigl(\frac kn\Bigr)+O\Bigl(\frac k{n^{3/2}}\Bigr),\qquad
+ \varphi(x)=\frac16\Bigl[\frac1{1-x}+3\log(1-x)-1+2x\Bigr].
+\]
+In particular, $L_{k,n}\sim e^{\varphi(c)}\At_{k,n}$ when $k/n\to c\in(0,1)$. We thus present an
+asymptotic formula for the number of Latin rectangles with a linear number of rows, the range of
+Erdős Problem 725 left open by the results for $k=o(n)$. Equivalently,
+$L_{k,n}\sim e^{k/(12n)}R'_{k,n}$, where $R'_{k,n}$ is the expression that Hasheminezhad and McKay
+conjectured to be asymptotically exact when $k=o(n)$; thus the limit function they observed numerically
+is $e^{x/12}$. For $k\le n/4$ we refine Li's $O(k^2/n^2)$ bound by proving
+$\log(L_{k,n}/\At_{k,n})=-k(k-1)/(12n^2)+O(k/n^2+k^3/n^3)$. The coefficient of $k^2/n^2$ is $-1/12$
+when $k\to\infty$ and $k=o(n)$. The method adapts to Latin rectangles the one that the author developed for
+the $n$-queens problem. The proofs combine three tools. The first is a static estimate, from the author's
+last paper on the $n$-queens problem, for the permanent of a doubly stochastic matrix with entries
+$O(1/n)$ and a spectral gap, with relative error $O(n^{-2})$.
+Applying it to a regular mask and to the scalings of its minors gives the probabilities that a uniform
+perfect matching contains one or two prescribed cells.
+The second is Li's exchangeable pair for the codegrees of the columns, to which we apply Chatterjee's
+concentration inequality. The third is a second exchangeable pair, which resamples one row of the
+rectangle. The appendix gives the static estimate and the stability of the class under minors.
+The two main theorems and their corollary have been formally verified in Lean~4.
+
+\medskip\noindent
+\textbf{Keywords:} Latin rectangles; asymptotic enumeration; permanents; exchangeable pairs;
+concentration inequalities; Erdős Problem 725; formal verification; Lean~4.
+
+\noindent
+\textbf{MSC 2020:} 05B15; 05A16; 60C05; 15A15.
+\end{abstract}

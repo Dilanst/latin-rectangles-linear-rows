@@ -1,0 +1,28 @@
+\section{Formal verification}\label{sec:formal}
+The formalisation uses Lean 4.27.0~\cite{lean4} and Mathlib~\cite{mathlib} at revision
+\texttt{a3a10db0}.
+In the namespace \texttt{Erdos725.Articulo1}, the declarations for
+Theorems~\ref{teo:A} and~\ref{teo:S} are \texttt{teoremaA\_final} and
+\texttt{teoremaS\_final}. Corollary~\ref{cor:hm}, including its limit, is
+\texttt{corolarioHM\_final}. Its sublinear part is also stated as \texttt{corolarioHM\_b\_final}.
+
+For Lemma~\ref{lem:casillas}, \texttt{hipCasillas\_de\_hipLestrella} applies the static
+estimate to the matrix and its minors. The declaration \texttt{casillas} applies this implication
+to \texttt{lestrella}. The proof by insertion is \texttt{casillas\_por\_insercion}.
+The import closure of the main results contains 151 of the 266 project modules.
+The axiom reports for the results just listed contain only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+Nine remarks and the stronger estimates in Lemma~\ref{ap:estab} and Proposition~\ref{ap:R0}
+are outside this verification. The quantitative checks in Remark~\ref{ap:dos} are included.
+For Theorem~H.7 and Corollary~H.8 of~\cite{m5}, the formal proofs give thresholds uniform in the
+class. Matching the numerical thresholds printed for those two results is outside their scope.
+
+\paragraph{Code availability.} The Lean project is in the directory \texttt{lean} of the repository
+\begin{center}\url{https://github.com/Dilanst/latin-rectangles-linear-rows}\end{center}
+Its script \texttt{comprobar.py} compiles every source with warnings treated as errors, compares the
+statements with fixed fingerprints and queries the axioms of every public declaration.
+
+\paragraph{Independent rebuild.} A clean rebuild from an empty build directory, with the official
+Mathlib cache, reproduced all 847 axiom reports. The checker \texttt{lean4checker}~\cite{lean4checker},
+at tag v4.27.0, replayed the 269 modules of the project through the Lean kernel without errors.

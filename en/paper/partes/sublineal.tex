@@ -1,0 +1,28 @@
+\section{The sublinear refinement: proof of Theorem~\ref{teo:S}}\label{sec:sublineal}
+This proof uses only $(L^*)$, Lemmas~\ref{lem:entrada}--\ref{lem:filas} and Li's bound for the second
+moment (Proposition~\ref{prop:li}).
+\begin{proof}[Proof of Theorem~\ref{teo:S}]
+Let $1\le m<k\le n/4$. Then $\tau\le\frac14$ and $g\le\frac13$, and by Lemma~\ref{lem:entrada}(a) every
+$R\in\Lat_{m,n}$ satisfies the hypotheses of Lemma~\ref{lem:filas} with $M_0=\frac43$ and
+$\gamma=\frac23$; moreover $\Gamma\le\frac98$ and $C_3$ is an absolute constant. By~\eqref{eq:eta},
+$|\eta_R|\le a\,\varepsilon_R+C_{\mathcal E}/n^2$ with $a=\Gamma/4+C_3/n\le1$ for large $n$. Since
+$\varepsilon_R\le g^3\le\frac1{27}$, we have $|\eta_R|\le\frac12$, and then
+$1-|\eta_R|\le e^{\eta_R}\le1+2|\eta_R|$. Taking expectations and logarithms,
+\[
+ \Bigl|\log\E_{\mu_m}e^{Y_R}-\frac{\fz(\tau)}n\Bigr|=\bigl|\log\E_{\mu_m}e^{\eta_R}\bigr|
+ \le2\,\E_{\mu_m}|\eta_R|\le2a\,\E_{\mu_m}\varepsilon_R+\frac{2C_{\mathcal E}}{n^2}
+ \le C\Bigl(\frac{m^2}{n^3}+\frac1{n^2}\Bigr),
+\]
+by Proposition~\ref{prop:li}. For $m=0$ both terms on the left vanish. Summing over $m<k$ with
+Lemma~\ref{lem:identidades}(a), and using $\sum_{m<k}m^2\le k^3/3$, we get the first inequality. For
+the second, $\fz(\tau)+\tau/6=-\tau^2(3-\tau)/(6(1-\tau)^2)$, whose absolute value is at most $\tau^2$
+for $\tau\le\frac14$, and $\sum_{m<k}m/(6n^2)=k(k-1)/(12n^2)$. The last assertion follows because
+$(k/n^2+k^3/n^3)/(k^2/n^2)=1/k+k/n$.
+\end{proof}
+
+\begin{observacion}[Fixed $k$]
+Theorem~\ref{teo:S} does not determine the constant for fixed $k$, because its error term is
+$O(k/n^2)$. For $k=2$, the classical formula $L_{2,n}=n!\,D_n$, where $D_n$ is the number of
+derangements, gives $\log(L_{2,n}/\At_{2,n})=-1/(6n^2)-1/(4n^3)+O(n^{-4})$ \cite[Remark~1.5]{li}. To
+first order this is $-k(k-1)/(12n^2)$, the value that the sum $\Phi_n(k)$ gives formally.
+\end{observacion}

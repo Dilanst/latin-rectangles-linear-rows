@@ -1,0 +1,67 @@
+\section{Li's exchangeable pair and concentration of the codegrees}\label{sec:li}
+The law $\mu_m$ is invariant under permutations of the rows, of the columns and of the symbols, because
+these three actions preserve $\Lat_{m,n}$. We fix columns $1$ and $2$ and write $\cod=|S_1\cap S_2|$, so
+that $X_{12}=\cod-m^2/n$.
+
+\subsection{Li's pair}
+The following construction and its consequences are due to Li: the path switchings and their number are
+\cite[Lemma~4.2]{li}, the regression is \cite[Proposition~4.4]{li}, and the variance formula, with
+the bound $\Var\cod\le m(m-1)d/(n-1)^2$, is \cite[Proposition~4.5]{li}. The bound for $\E F_R$ below
+follows from it by the symmetry between columns; it agrees with \cite[Corollary~5.2]{li}, which is
+stated for a trace and is related to $F_R$ by \cite[Lemma~5.1]{li}. These results use no permanents,
+hold for all $m<n$ and have explicit constants. We reproduce them with proof because the proof is short
+and we need the pair itself. For a
+column $h\ne1$, let $\Dg_h(R)$ be the digraph on the symbols with an edge $\sigma_r(1)\to\sigma_r(h)$ for
+every row $r$. Each symbol has at most one outgoing and one incoming edge, so the components with edges
+are cycles or paths. Each path $Q$ goes from a symbol $x_0(Q)\in S_1\setminus S_h$ to a symbol
+$x_t(Q)\in S_h\setminus S_1$, and there is one path for each symbol of $S_1\setminus S_h$. Let
+\[
+ \nu(R)=\#\bigl\{(h,Q):h\ne1,\ Q\text{ a path of }\Dg_h(R),\
+   x_0(Q)\in S_2\ \text{and}\ x_t(Q)\in S_2\bigr\}.
+\]
+\begin{proposicion}[Li]\label{prop:li}
+Let $1\le m<n$ and $d=n-m$. There is an exchangeable pair $(R,R')$, with $R$ of law $\mu_m$, such that
+$Z=\cod(R)$ and $Z'=\cod(R')$ satisfy $|Z'-Z|\le1$ and
+\begin{equation}\label{eq:regresion-li}
+ \E[Z'-Z\mid R]=-\lamL\,(Z-\E Z),\qquad\lamL=\frac{n-1}{md},\qquad
+ \E Z=\frac{m(m-1)}{n-1}.
+\end{equation}
+Consequently,
+\[
+ \Var\cod=\frac{m(m-1)d}{(n-1)^2}-\frac{\E\nu}{n-1}\le\frac{m(m-1)d}{(n-1)^2},\qquad
+ \E F_R\le\frac{n\,m(m-1)d}{n-1}+\frac{m^2d^2}{n(n-1)} .
+\]
+In particular, if $m\le n/2$ then $\E_{\mu_m}\varepsilon_R\le24\,m^2/n^3$.
+\end{proposicion}
+\begin{proof}
+\emph{The pair.} By Lemma~\ref{lem:identidades}(f), the number of pairs $(h,Q)$ is
+$\sum_{h\ne1}(m-|S_1\cap S_h|)=m(n-1)-m(m-1)=md$ for every $R$. Given $(h,Q)$, let $R^Q$ be the array
+obtained by exchanging the entries of columns $1$ and $h$ in the rows that give the edges of $Q$. It is
+a Latin rectangle: the rows keep their symbols, column $1$ loses $x_0$ and gains $x_t\notin S_1$, and
+column $h$ loses $x_t$ and gains $x_0\notin S_h$. In $\Dg_h(R^Q)$ the reversed path $Q^{\leftarrow}$ is a
+component, and $(R,h,Q)\mapsto(R^Q,h,Q^{\leftarrow})$ is an involution of the set of triples. Since
+every $R$ has $md$ triples, if $(R,h,Q)$ is uniform then $R$ has law $\mu_m$ and the pair $(R,R')$ with
+$R'=R^Q$ is exchangeable.
+
+\emph{The regression.} If $h=2$ then $Z'=Z$. If $h\ne2$ then
+$Z'-Z=\uno[x_t\in S_2]-\uno[x_0\in S_2]$; in both cases $|Z'-Z|\le1$. A symbol $s\in S_1\cap S_2$ is the
+origin of a path of $\Dg_h$ if and only if $s\notin S_h$, and there are $d$ such columns, because $s$ lies
+in $m$ columns. A symbol $s\in S_2\setminus S_1$ is the end of a path of $\Dg_h$ if and only if
+$s\in S_h$, and there are $m-1$ such columns other than column $2$. Therefore
+\[
+ \E[Z'-Z\mid R]=\frac{(m-Z)(m-1)-Zd}{md}=-\lamL\Bigl(Z-\frac{m(m-1)}{n-1}\Bigr),
+\]
+and, since $\E[Z'-Z]=0$, $\E Z=m(m-1)/(n-1)$.
+
+\emph{The variance.} For an exchangeable pair, $\E[(Z'-Z)(Z'+Z)]=0$, so
+$\E(Z'-Z)^2=-2\E[Z(Z'-Z)]=2\lamL\Var Z$. On the other hand, for $h\ne2$, $(Z'-Z)^2=1$ when exactly one
+of $x_0$, $x_t$ lies in $S_2$, and the pairs with $h=2$ do not count in $\nu$, so that
+\begin{gather*}
+ \E[(Z'-Z)^2\mid R]=\frac{Zd+(m-Z)(m-1)-2\nu(R)}{md},\\
+ \E(Z'-Z)^2=\frac{2d\,m(m-1)/(n-1)-2\,\E\nu}{md}.
+\end{gather*}
+Dividing by $2\lamL$ gives the formula for the variance. By the symmetry between columns,
+$\E F_R=n(n-1)\E X_{12}^2$, and $\E X_{12}^2=\Var\cod+(md/(n(n-1)))^2$. For the last bound,
+$\varepsilon_R=g^2/n+F_R/d^4$ and $d\ge n/2$ give
+$\E\varepsilon_R\le4m^2/n^3+16m^2/n^3+4m^2/n^3$.
+\end{proof}

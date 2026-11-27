@@ -1,0 +1,99 @@
+\paragraph{Remark (second proof by insertion).}
+Fix $M_0,\gamma$ as in Lemma~\ref{lem:casillas}. Take $n\ge\max(4,8M_0)$, so
+$\ell\ge n/M_0\ge8$. All thresholds below can be increased in terms of $(M_0,\gamma)$ alone.
+
+\emph{The regular rook point.}
+Put $t=1/\ell$ and $p=P=M/\ell$. Because each line contains $\ell$ ones, $p$ has unit line sums.
+With $z_i=\log(t(1-t))$ and $y_j=0$ we have
+\[
+  p_{ij}(1-p_{ij})=M_{ij}\exp(z_i+y_j).
+\]
+Thus $p_{ij}=t<1/2$ on the support and $p_{ij}=0$ elsewhere. Also $p_{ij}\le M_0/n$.
+Every physical solution $q$ has $0\le q_{ij}<1/2$, so the same equation forces $q_{ij}=0$
+where $M_{ij}=0$ and $q_{ij}>0$ on the support.
+
+To prove uniqueness, let $z'_i,y'_j$ be potentials for $q$ and put
+$d_{ij}=z'_i-z_i+y'_j-y_j$. Subtracting the two stationary equations gives
+\[
+  (q_{ij}-p_{ij})(1-q_{ij}-p_{ij})
+    =p_{ij}(1-p_{ij})(e^{d_{ij}}-1).
+\]
+On the support the factor $1-q_{ij}-p_{ij}$ is positive, so $(q_{ij}-p_{ij})d_{ij}\ge0$,
+with strict inequality if $q_{ij}\ne p_{ij}$. Off the support the product vanishes.
+Summing gives zero, since the row and column sums of $q-p$ vanish separately. Hence $q=p$.
+
+For the gap, write $a_{ij}$ for the row-column incidence vector, $v=(\uno_R,-\uno_C)$ and
+$\Pi=vv^\top/(2n)$. At the support cells $\tau=p_{ij}(1-p_{ij})/(1-2p_{ij})\ge t$.
+The two incidence forms therefore satisfy
+\[
+  S_T=\sum_{M_{ij}=1}\tau a_{ij}a_{ij}^\top
+  \ \ge\ S_P=\sum_{ij}P_{ij}a_{ij}a_{ij}^\top
+  =\begin{pmatrix} I&P\\P^\top&I\end{pmatrix}.
+\]
+The singular value $1$ of $P$ on the constants gives eigenvectors $v$ and $(\uno_R,\uno_C)$
+of $S_P$ with eigenvalues $0$ and $2$. On the centered row and column spaces the eigenvalues
+are $1\pm\sigma_j(P)$, $j\ge2$, all at least $\gamma$ by $\|P-U\|_{\rm op}\le1-\gamma$.
+As $\Pi v=v$, this proves $\lambda_{\min}(S_T+\Pi)\ge\gamma$, and hence (H) with
+$(C_p,\gamma_A)=(M_0,\gamma)$.
+
+The same kernel identifies the strict convexity in the potentials. On the convex domain
+$s_{ij}=z_i+y_j<\log(1/4)$ for $M_{ij}=1$, let $h'(s)$ be the small root $u$ of
+$u(1-u)=e^s$. Then $h''(s)=u(1-u)/(1-2u)>0$. The gradient of
+$\sum_{M_{ij}=1}h(s_{ij})-\sum_i z_i-\sum_j y_j$ consists of the line sums minus one.
+Its Hessian is $\sum_{M_{ij}=1}h''(s_{ij})a_{ij}a_{ij}^\top$ with kernel
+$\ker S_P=\mathbb R v$. Thus the dual function is strictly convex on $v^\perp$.
+
+\emph{The insertion factors.}
+For a support cell $e$ let $M(s)$ be obtained by multiplying its weight by $e^s$, and evaluate
+$F(s)=L_T(M(s))$ at the physical stationary point for $s$ near zero. Rook insertion
+\cite[Theorem~H.7]{m5} gives the Ward correction $\hat c_e$ and a remainder $r_e$ such that
+\[
+ F'(0)=p_e(1+\hat c_e),\qquad
+ e^{L_T(M_e)-L_T(M)}=F'(0)e^{r_e},\qquad
+ |\hat c_e|\le C_\delta/n,\quad |r_e|\le C_r/n^2 .
+\]
+The weight of $e$ is one. For a second support cell $f$ in a distinct row and column, the
+two-cell estimate \cite[Corollary~H.8]{m5} gives
+\[
+ \pi^T_{ef}=e^{L_T(M_{ef})-L_T(M)}
+   =p_ep_f\{1-\mathsf G(e,f)+\hat c_e+\hat c_f+\vartheta_{ef}\},\qquad
+ |\vartheta_{ef}|\le C_2'/n^2 .
+\]
+Indeed, at the physical point of $M_e$ the value at the retained cell $f$, divided by $p_f$,
+is $1-\mathsf G(e,f)+O(n^{-2})$, and its Ward correction is $\hat c_f+O(n^{-2})$.
+Multiplying the two single insertions gives the stated first-order terms, since
+$|\mathsf G(e,f)|\le C_G/n$ for cells sharing no line. In its weighted form the two-cell error
+is bounded by $C_2'p_ep_f/n^2$. If either weight vanishes, its stationary value vanishes as well
+and both the weighted insertion factor and this bound are zero.
+
+\emph{From the predictor to the probabilities.}
+The binary mask $M$ lies in $\mathcal K(1,1,M_0,\gamma)$ since $P=M/\ell$ is its doubly
+stochastic scaling. By the stability in Section~\ref{sec:base}, $M_e$ and $M_{ef}$ lie in the
+classes with parameters $(2M_0,\gamma/2)$ and $(4M_0,\gamma/4)$, respectively. Applying
+Lemmas~\ref{ap:escala} and~\ref{ap:nucleos} with two deletions at once also puts $M_{ef}$ in
+the class $(2M_0,\gamma/2)$. For $A=M,M_e,M_{ef}$ with order $k$ and scaling $P_A$, (T) and
+Lemma~\ref{lem:phiT} give
+\[
+ g_T(A)=\frac{\phiT(kP_A)}{k}+O(k^{-2}),\qquad |\phiT(kP_A)|\le C_\phi .
+\]
+The orders $k=n,n-1,n-2$ are at least $n/2$. Let $B$ be three times the largest constant $C_T$
+from Lemma~\ref{lem:phiT} for these classes. Then $|u_e|,|u_{ef}|\le B/n$, where
+$u_e=g_T(M_e)-g_T(M)$ and $u_{ef}=g_T(M_{ef})-g_T(M)$.
+By the definition of $g_T$ and the equalities $p_e=p_f=1/\ell$, the exact ratios are
+\begin{align*}
+ \frac{\per M_e}{\per M}
+    &=\frac{1+\hat c_e}{\ell}\exp(r_e+u_e),\\
+ \frac{\per M_{ef}}{\per M}
+    &=\frac{1-\mathsf G(e,f)+\hat c_e+\hat c_f+\vartheta_{ef}}{\ell^2}\exp(u_{ef}).
+\end{align*}
+Choose $C\ge1$ bounding $B,C_\delta,C_r,C_G,C_2'$ and increase $n_U$ so that $n\ge2C$
+and $n-2$ exceeds the thresholds used above whenever $n\ge n_U$. In each numerator the
+relative factor is $(1+d)e^u$ with $|d|\le4C/n$ and $|u|\le2C/n\le1$.
+The inequality $|e^u-1|\le2|u|$ for $|u|\le1$ gives
+$|(1+d)e^u-1|\le(4\exp(1)+4)C/n$. This gives (a) and (b) with a common $C_U$.
+Deleting the prescribed cells from a matching, and adjoining them to a matching of the minor,
+are inverse operations, which gives the two probability interpretations.
+
+The constants and thresholds in this proof are chosen before $M,e,f$. The uniform error orders
+in H.7 and H.8 suffice, and the thresholds used for them may exceed the numerical thresholds
+in~\cite{m5}. Lemma~\ref{ap:Hclase} retains its stated threshold $k'$ for the general rook point.

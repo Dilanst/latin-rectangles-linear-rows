@@ -1,0 +1,63 @@
+\subsection{From the \texorpdfstring{$n$}{n}-queens papers to Latin rectangles}\label{sec:reinas}
+The method of this paper is the one that we developed for the number of $n$-queens configurations,
+whose leading exponential order is due to Simkin~\cite{simkin}, in five earlier
+papers~\cite{pv,ca,cp,tc,m5}, adapted to Latin rectangles. In both problems the object is
+built one row at a time: a queen configuration has one queen in each row, and a Latin rectangle is a
+sequence of permutations. The count then splits into the counts of the residual boards left after each
+step, and the central tool is an estimate for the number of ways to complete a residual board. For
+queens this number is not a permanent, because of the diagonals; for Latin rectangles the number of ways
+to add one row is exactly the permanent of the residual mask. The first two papers of the series
+describe the shape of a partial configuration and its last rows; the next two find the constant term
+and prove that it is the constant term of the exact count; the fifth computes the first correction and
+contains the permanent estimates that we use. Table~\ref{tab:reinas} lists what each paper contributes
+and how it enters here.
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}L{.16\linewidth}L{.37\linewidth}L{.41\linewidth}@{}}
+\toprule
+Paper & In the $n$-queens problem & Use and adaptation in this paper\\ \midrule
+Variational profile~\cite{pv} & The limiting density of a partial configuration is proportional to the
+product of the remaining vacancies of the four lines through each point: its row, its column and its two
+diagonals. & Only two families of lines remain, the columns and the symbols. Each column of an $m$-row
+rectangle uses $m$ symbols and each symbol lies in $m$ columns, so the residual mask is $(n-m)$-regular
+and its doubly stochastic scaling gives the same weight $1/(n-m)$ to every allowed cell
+(Lemma~\ref{lem:entrada}); for a uniformly random rectangle every entry has mean $1/n$. The profile is
+uniform and there is no variational problem to solve.\\[2pt]
+Completability \cite{ca} & The proportion of the crossings of the $h$ empty rows and columns where a
+queen can still be placed, and the ratio of the numbers of configurations with $h$ missing queens and
+with none. & Every Latin rectangle can be completed, by M.~Hall's theorem, so this question disappears.
+What remains is the number of completions of the last rows, which this paper does not treat
+(Section~\ref{sec:abiertos}).\\[2pt]
+Canonical predictor~\cite{cp} & A deterministic predictor built from the scaling of the board, and its
+consistency with the count recursion on classes of boards with a spectral gap; in the rook model, the
+same ingredients give the logarithm of the count with error $O(1/k)$. & Adding a row is exactly a
+problem of the rook model. The classes of boards with a spectral gap become the good event
+(Lemma~\ref{lem:bueno}), which a uniformly random rectangle satisfies with very high probability for
+every $c<1$.\\[2pt]
+Constant term~\cite{tc} & The constant term of the logarithm of the number of configurations,
+obtained by comparing the uniform law of the
+row-by-row process with an adaptive law and by estimating the last rows by a permanent. & Counting each
+rectangle with $m+1$ rows through its first $m$ rows, $L_{m+1,n}$ is exactly $L_{m,n}$ times the mean
+permanent of the residual mask of a uniformly random
+$m\times n$ rectangle, so no comparison of laws is needed: the constant $\varphi(c)=\int_0^c\psi$ is the
+sum of the mean corrections of the rows.\\[2pt]
+First correction~\cite{m5} & The static estimate $(L^*)$, the estimate (T), the rook insertion theorem
+and its two-cell corollary (Theorem~H.7 and Corollary~H.8 there), used to compute the term of order
+$1/n$. & For the main results, $(L^*)$ estimates the permanent on the good event and, with stability
+under minors, gives the one- and two-cell probabilities for the mean of $F_R$.
+The estimate (T) and the two insertion estimates give the second proof in Section~\ref{sec:casillas}.
+See Appendix~\ref{app:pruebas} for the two routes.\\
+\bottomrule
+\end{tabular}
+\caption{The methods of the $n$-queens papers and how they are used here.}\label{tab:reinas}
+\end{table}
+
+Two features make Latin rectangles simpler than queen configurations. There are no diagonals, so every
+residual mask is regular and the terms of~\cite{m5} that come from squares on a common diagonal have no
+analogue. And the mean number of extensions is an exact identity, so the probabilistic input reduces to
+moments of the codegrees under the uniform law; we obtain them from two exchangeable pairs, the second
+of which resamples one row and uses that the uniform law is invariant under permutations of the rows
+(Sections~\ref{sec:li} to~\ref{sec:varianza}). The price is that the residual masks are random: their
+spectral gap and the size
+of $F_R$ have to be proved for a uniformly random rectangle, and most of the paper is devoted to this.
+\FloatBarrier

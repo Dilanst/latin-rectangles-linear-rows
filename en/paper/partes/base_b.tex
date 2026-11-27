@@ -1,0 +1,59 @@
+The statement (T) of~\cite{m5} does not say that its coefficient is bounded on the class. This follows
+from the formula for $\mathfrak F$, and we record it. That $\phiT=\mathfrak F-\frac1{12}$ is the
+coefficient of (T) is Proposition~\ref{ap:identidad} and Corollary~\ref{ap:T}.
+\begin{lema}[The coefficient of (T) is bounded]\label{lem:phiT}
+Let $P$ be a doubly stochastic matrix of order $k$ with entries at most $M_0/k$ and
+$\|P-U_k\|_{\rm op}\le1-\gamma$. Then $|\phiT(kP)|\le C_\phi$, where $C_\phi$ depends only on
+$(M_0,\gamma)$. Consequently, for every mask of $\mathcal K(w_0,w_1,M_0,\gamma)$ of size $k\ge k_H$,
+\[
+ |g_T(M)|\le\frac{C_T}k,\qquad C_T=C_\phi+C_R .
+\]
+\end{lema}
+\begin{proof}
+We recall the definition \cite[Section~H.1]{m5}. In this proof only we keep the notation of
+\cite{m5}: the symbols $A_R$, $A_C$, $T_X$, $U$, $V$, $j_X$, $\mathsf Z$ and the indices $R$, $C$ (for
+rows and columns) are local, and should not be confused with the notation of the rest of the paper.
+A kernel is a function on ${[k]\times[k]}$; kernels are
+composed with the uniform measure, $(K_1K_2)(x,y)=\frac1k\sum_zK_1(x,z)K_2(z,y)$, and integrals and
+traces are averages. Let $\mathsf Z=kP-1$, $A_R=\mathsf Z\mathsf Z^\top$,
+$A_C=\mathsf Z^\top\mathsf Z$, ${T_X=A_X(I-A_X)^{-1}}$ for $X\in\{R,C\}$, $U=T_R\mathsf Z$,
+$V=\mathsf Z+U$, $j_X(t)=(T_X-A_X)(t,t)$ and $j_0=\int j_R$. Then
+\begin{align*}
+ \mathfrak F={}&\tfrac12j_0^2+\tr(T_R^2)-\tfrac32j_0-\tfrac34\sum_X\int j_X^2
+  +\langle j_R,Vj_C\rangle\\
+ &-\tfrac12\sum_X\langle j_X,T_Xj_X\rangle-\tfrac13\sum_X\iint T_X^3
+  +2\iint\mathsf ZU^2+\tfrac23\iint U^3,
+\end{align*}
+where the powers inside the double integrals are powers of the kernel values. Let $b=P-U_k$,
+$B=b^\top b$, $B'=bb^\top$, $G=(I-B)^{-1}$, $G'=(I-B')^{-1}$, $\rho=\|b\|_{\rm op}\le1-\gamma$ and
+$\Gamma=(1-\rho^2)^{-1}$. The kernel $\mathsf Z$ has values $kb_{xy}$, and the composition of two kernels
+corresponds to the product of the matrices of their values divided by $k$. Hence the values of $T_R$,
+$T_C$, $U$, $j_R$ and $j_C$ are those of $kB'G'$, $kBG$, $kbBG$, $k(B'^2G')_{xx}$ and $k(B^2G)_{yy}$.
+
+Since $0\le P_{xy}\le M_0/k$, we have $|\mathsf Z|\le M_0$ and
+$\|b^\top e_x\|^2=B'_{xx}=\sum_yP_{xy}^2-\frac1k\le(M_0-1)/k$; likewise $\|be_y\|^2\le(M_0-1)/k$. As
+$B'G'=bGb^\top$, $B'^2G'=b(BG)b^\top$ and $bBG=bGb^\top b$,
+\begin{gather*}
+ |T_R(x,x')|\le k\Gamma\|b^\top e_x\|\,\|b^\top e_{x'}\|\le\Gamma(M_0-1),\\
+ 0\le j_R(x)\le k\rho^2\Gamma\|b^\top e_x\|^2\le\Gamma(M_0-1),\qquad
+ |U(x,y)|\le k\Gamma\rho\,\|b^\top e_x\|\,\|be_y\|\le\Gamma(M_0-1),
+\end{gather*}
+and the same bounds hold for $T_C$ and $j_C$. Therefore $|V|\le M_0+\Gamma(M_0-1)$ and
+$0\le j_0\le\Gamma(M_0-1)$. Each of the nine terms of $\mathfrak F$ is an average of products of at most
+three of these kernels, so $|\mathfrak F|$ is bounded by a constant that depends only on $(M_0,\gamma)$.
+The last assertion follows from (T).
+\end{proof}
+
+\paragraph{Application to regular masks.} We apply rook insertion and the two-cell estimate to
+binary regular masks $M$. The estimate (T) is applied to $M$ and also to its minors $M_e$ and $M_{ef}$,
+which are binary but in general not regular. This is legitimate because the stability of the class
+holds for every mask of the class, regular or not: applied to $M\in\mathcal K(1,1,M_0,\gamma)$ it
+gives $M_e\in\mathcal K(1,1,2M_0,\gamma/2)$, and applied again, now to $M_e$, it gives
+$M_{ef}\in\mathcal K(1,1,4M_0,\gamma/4)$, provided the sizes are above the corresponding thresholds,
+which depend only on $(M_0,\gamma)$. The double minor is also treated directly in
+\cite[Appendix~H.3]{m5} and, removing two rows and two columns at once, in Lemmas~\ref{ap:escala}
+and~\ref{ap:nucleos}. On a binary mask,
+\[
+ \frac{\per M_e}{\per M}=e^{L_T(M_e)-L_T(M)}e^{g_T(M_e)-g_T(M)},\qquad
+ \frac{\per M_{ef}}{\per M}=\pi^T_{ef}\,e^{g_T(M_{ef})-g_T(M)} .
+\]

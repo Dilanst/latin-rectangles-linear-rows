@@ -1,0 +1,19 @@
+\section{What remains open}\label{sec:abiertos}
+\begin{enumerate}
+\item[(i)] \emph{The error term.} The error $O(k/n^{3/2})$ of Theorem~\ref{teo:A} has two sources,
+each of order $n^{-3/2}$ per row. The first is the term $\E[\bar Z\xi]$
+of~\eqref{eq:identidad-B1}, which we bound by the Cauchy--Schwarz inequality; since $\E\xi=0$, a
+bound for the correlation between $\cod$ and $\xi$ would improve it. The second is the bound
+$0\le W_R-\frac14\varepsilon_R\le\frac\Gamma6\varepsilon_R^{3/2}$ in the proof of
+Proposition~\ref{prop:una-fila}, which uses $\|B\|\le\varepsilon_R^{1/2}$; improving it requires a
+bound such as $\E[\|B\|\,\varepsilon_R]=O(n^{-2})$, for instance through a bound for the spectral norm
+of the matrix of centred codegrees. With both improvements the error would be of order $k/n^2$, the first
+term of the error of Theorem~\ref{teo:S}; we do not know whether this is the true order.
+\item[(ii)] \emph{The term of order $1/n$.} A second-order formula at positive density,
+$\log(L_{k,n}/\At_{k,n})=\varphi(k/n)+\varphi_1(k/n)/n+o(1/n)$, would require (i), the term of order
+$n^2$ of $\E F_R$ and the next order of the static estimate.
+\item[(iii)] \emph{Density close to one.} All the constants grow as $c\to1$. Close to a Latin square
+the residual mask is sparse and leaves the class of $(L^*)$: our results say nothing about
+$k=n-o(n)$, and in particular nothing about the number of Latin squares, for which the permanent
+inequalities give $L_{n,n}^{1/n^2}\sim n/e^2$~\cite[Chapter~17]{vlw}.
+\end{enumerate}

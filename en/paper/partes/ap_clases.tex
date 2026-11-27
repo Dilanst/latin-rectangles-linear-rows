@@ -1,0 +1,71 @@
+\subsection{The propagator and diagrams of fixed excess}\label{ap:sec-clases}
+\begin{lema}[The propagator, order by order]\label{ap:orden}
+For every $r\ge1$ and all lines $a,a'$,
+\[
+ |(B_0)_{aa'}|\le\frac{M_0}K,\qquad |(B_0^r)_{aa'}|\le\frac{2M_0}K(1-\gamma)^{r-2}\ \ (r\ge2),\qquad
+ \sum_{a'}|(B_0^r)_{aa'}|\le2\sqrt{M_0}\,(1-\gamma)^{r-1}.
+\]
+Let $\Kh=\sum_{r\ge1}q^r|B_0^r|$, with the absolute value taken entrywise in each power. Then
+\[
+ \Kh_{aa'}\le\frac{\kappa_0}K,\qquad\sum_{a'}\Kh_{aa'}\le\kappa_1,\qquad\kappa_0=\frac{12M_0}\gamma,\quad
+ \kappa_1=\frac{7\sqrt{M_0}}\gamma,
+\]
+and for complex $z$ with $|z|\le q$ the series $\K(z)=\sum_{r\ge1}(-1)^{r-1}z^rB_0^r$ converges and
+$|\K_{aa'}(z)|\le\Kh_{aa'}$.
+\end{lema}
+\begin{proof}
+The column $B_0e_a$ is the line $a$ of $b$, so $|B_0e_a|^2\le\frac{M_0}K\cdot2$. For $r\ge2$,
+$(B_0^r)_{aa'}=(B_0e_a)^\top B_0^{r-2}(B_0e_{a'})$, of modulus at most
+$(2M_0/K)(1-\gamma)^{r-2}$. By the Cauchy--Schwarz inequality in $\mathbb R^{2K}$,
+$\sum_{a'}|(B_0^r)_{aa'}|\le\sqrt{2K}\,|B_0^{r-1}B_0e_a|\le\sqrt{2K}(1-\gamma)^{r-1}\sqrt{2M_0/K}$.
+Summing, and using $1-\theta\ge\gamma/2$,
+$\Kh_{aa'}\le qM_0/K+(2M_0q^2/K)\sum_{i\ge0}\theta^i\le(M_0/K)(q+4q^2/\gamma)\le12M_0/(\gamma K)$ and
+$\sum_{a'}\Kh_{aa'}\le2\sqrt{M_0}\,q/(1-\theta)\le7\sqrt{M_0}/\gamma$. The series for $\K(z)$
+converges because $|z|(1-\gamma)\le\theta<1$.
+\end{proof}
+
+\begin{lema}[The classes of excess $j$]\label{ap:clases}
+For every $j\ge1$ and every real $s$ with $|s|\le1+\delta$,
+\[
+ \sum_mr_0^{\,m}\,\bigl|f_m^{(j)}(s)\bigr|\le\frac12\Bigl(\frac{j\Lambda}K\Bigr)^j,\qquad
+ \Lambda=192\,\kappa_0^2\kappa_1^2 .
+\]
+In particular every truncated class satisfies $|\sum_{m\le N}f_m^{(j)}(s)|\le\frac12(j\Lambda/K)^j$,
+and $\sum_{m>N}|f_m^{(j)}(s)|\le\frac12r_0^{-N}(j\Lambda/K)^j$. If $N\le K/(2e\Lambda)$, then
+$\sum_{j=3}^{N-1}|\sum_{m\le N}f_m^{(j)}(s)|\le(3\Lambda/K)^3$.
+\end{lema}
+This is the bound $2j(j\Lambda/K)^j$ for the truncated classes in~\cite[Appendix~H, paragraph ``The
+static estimate $(L^*)$'']{m5}, with an explicit constant $\Lambda$ and smaller by the factor $4j$.
+\begin{proof}
+We use the expansion (F2) of Lemma~\ref{ap:F12}, whose proof uses only Lemma~\ref{ap:cola}: the
+coefficients of $\mathcal W_b$ are the sums of the diagrams of $\prod_aF(w_a)$ with covariance $\K(z)$,
+where $F(w)=(1+w)e^{-w+w^2/2}=\exp\sum_{k\ge3}(-1)^{k+1}w^k/k=\sum_g\phi_gw^g$. A diagram of excess
+$j$ has $v$ distinct lines with degrees $g_i\ge3$, $\sum_i(g_i-2)=2j$, and $p=v+j$ pairs; hence
+$v\le2j$ and $p\le3j$. In the expansion of $\E\prod_aF(w_a)$, the diagrams with $v$ lines appear with
+the factor $\frac1{v!}$ in the sum over ordered $v$-tuples of distinct lines and over the degree
+sequences. Each pair carries an order $r_e\ge1$ and the factor $(-1)^{r_e-1}s^{r_e}B_0^{r_e}$, and the
+coefficient of $t^m$ collects the orders with $\sum r_e=m$. Since $r_0|s|\le q$, taking absolute values
+term by term and extending the sum to all $v$-tuples of lines,
+\[
+ \sum_mr_0^{\,m}\bigl|f_m^{(j)}(s)\bigr|\le\sum_{v=1}^{2j}\frac1{v!}\sum_{(g_i)}\prod_i|\phi_{g_i}|
+ \sum_{\text{pairings}}\ \sum_{a_1,\dots,a_v}\ \prod_{\text{pairs}}\Kh_{aa'} .
+\]
+\emph{The multigraph.} For fixed degrees and pairing, the sum over the lines factorizes over the
+connected components of the multigraph. A component with $v_c$ vertices has $v_c+j_c$ pairs, with
+$j_c\ge1$. Choose a spanning tree; sum each tree edge over its line ($\kappa_1$), let the root run over
+the $2K$ lines, and bound each of the $j_c+1$ remaining pairs, loops included, by $\kappa_0/K$. The
+component is at most $2K\kappa_1^{v_c-1}(\kappa_0/K)^{j_c+1}=2\kappa_0\kappa_1^{v_c-1}(\kappa_0/K)^{j_c}$.
+There are at most $j$ components and $v\le2j$; since $2\kappa_0\ge1$ and $\kappa_1\ge1$, the product is
+at most $(2\kappa_0^2\kappa_1^2/K)^j$.
+
+\emph{The count.} $|\phi_g|\le1$, because $F$ is dominated coefficientwise by
+$\exp\sum_{k\ge1}w^k/k=(1-w)^{-1}$. The degree sequences are the compositions of $2j$ into $v$
+positive parts, $\binom{2j-1}{v-1}$ of them. The pairings number $(2p-1)!!\le2^pp!$, and
+$p!/v!\le p^j\le(3j)^j$, $2^p\le8^j$. Hence
+$\sum_v\frac1{v!}\binom{2j-1}{v-1}(2p-1)!!\le\frac12\,4^j\,8^j(3j)^j=\frac12(96j)^j$, and the total is
+$\frac12(192\kappa_0^2\kappa_1^2j/K)^j$.
+
+\emph{The consequences.} The ratio of two consecutive terms of $\frac12(j\Lambda/K)^j$ is at most
+$e(j+1)\Lambda/K\le\frac12$ if $j+1\le N\le K/(2e\Lambda)$, so the sum from $j=3$ is at most twice its
+first term.
+\end{proof}

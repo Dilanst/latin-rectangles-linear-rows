@@ -1,0 +1,94 @@
+\subsection{Tail bounds and Gaussian identities}\label{ap:sec-colas}
+Let $\sigma_l$ be the singular values of $b$. Then $\sigma_l\le1-\gamma$,
+$\sum_l\sigma_l^2=\tr B\le M_0$ and $\sum_l\sigma_l\le\sqrt{M_0K}$. Put
+$c_1=q\sqrt{M_0}/(1-\theta)\le4\sqrt{M_0}/\gamma$ and $c_2=q^2M_0/2\le\frac54M_0$.
+\begin{lema}[A bound for $\mathcal R_b$ and the tail of the interpolant]\label{ap:cola}
+For complex $z$ with $|z|\le q$,
+\[
+ |\mathcal R_b(z)|\le\prod_l\frac1{1-|z|\sigma_l}\le e^{c_1\sqrt K},\qquad|h(z)|^{-1}\le e^{c_2},
+\]
+and $t\mapsto\mathcal W_b(st)$ is analytic on $|t|\le r_0$ for $0<s\le1+\delta$. Hence
+\[
+ |f_m(s)|\le r_0^{-m}e^{c_1\sqrt K+c_2},\qquad\sum_{m>N}|f_m(s)|\le\frac4\gamma\,r_0^{-N}e^{c_1\sqrt K+c_2}.
+\]
+\end{lema}
+\begin{proof}
+Let $b=\sum_l\sigma_lu_lv_l^\top$ and let $Z$ be a standard complex Gaussian vector. With
+$x=\sum_l\sqrt{\sigma_l}Z_lu_l$, $y=\sum_l\sqrt{\sigma_l}Z_lv_l$ and a square root $\sqrt z$, Wick's rule
+(Isserlis' theorem~\cite{isserlis}, which extends by multilinearity to complex linear combinations of
+real Gaussian variables) gives $\E\prod_i(1+\sqrt zx_i)\prod_s(1+\sqrt z\,\overline{y_s})=\mathcal R_b(z)$,
+because
+$\E x_i\overline{y_s}=b_{is}$ and $\E x_ix_{i'}=\E\overline{y_s}\,\overline{y_{s'}}=0$. The lines of $b$
+sum to zero, so the $u_l$ and $v_l$ with $\sigma_l>0$ are orthogonal to $\uno$ and
+$\sum_ix_i=\sum_sy_s=0$. By the inequality of arithmetic and geometric means,
+\[
+ \prod_i|1+\xi_i|^2\le\Bigl(\frac1K\sum_i|1+\xi_i|^2\Bigr)^K=\Bigl(1+\frac1K\sum_i|\xi_i|^2\Bigr)^K
+ \qquad\text{if }\textstyle\sum_i\xi_i=0 .
+\]
+With $\xi_i=\sqrt zx_i$, $\sum_i|x_i|^2=\sum_l\sigma_l|Z_l|^2=:X$, and the same for $y$, we get
+$|\mathcal R_b(z)|\le\E(1+|z|X/K)^K\le\E e^{|z|X}=\prod_l(1-|z|\sigma_l)^{-1}$, since $|Z_l|^2$ is
+exponential with mean one and $|z|\sigma_l\le\theta<1$. Moreover $-\log(1-u)\le u/(1-\theta)$ on
+$[0,\theta]$. For $h$: $|\det(I-z^2B)|\le\prod_l(1+|z|^2\sigma_l^2)\le e^{q^2M_0}$, and since
+$|z^2\sigma_l^2|\le\theta^2<1$, $h^{-1}=\prod_l(1-z^2\sigma_l^2)^{1/2}$ is analytic on $|z|\le q$. As
+$\mathcal R_b$ is a finite sum of powers of $z$, $\mathcal W_b(st)$ is analytic for $|st|\le q$, which
+contains
+$|t|\le r_0$. The bound for $f_m$ is Cauchy's on $|t|=r_0$, and $\sum_{m>N}r_0^{-m}=r_0^{-N}/(r_0-1)$.
+\end{proof}
+
+\begin{lema}[Outside the window, (F4)]\label{ap:F4}
+Let $T$ have the gamma law of parameter $K+1$ and $K\ge8/\gamma$. Then
+\[
+ \E\bigl[|\mathcal R_b(K/T)|;\ |K/T-1|>\delta\bigr]\le3\exp\bigl(-c_FK+c_1\sqrt K\bigr),\qquad
+ c_F=\frac{\gamma^2}{400}.
+\]
+\end{lema}
+\begin{proof}
+By the previous proof, $|\mathcal R_b(s)|\le\E_Z(1+sX/K)^K$ for $s>0$. With $s=K/T$ and the density
+$T^Ke^{-T}/K!$, for every Borel set $A\subset(0,\infty)$,
+$\int_A(1+X/T)^KT^Ke^{-T}\,dT/K!=e^X\,\PP(T'\in A+X)$, with $T'$ of the same law: the shift absorbs the
+power. Let $A=\{T<K/(1+\delta)\}\cup\{T>K/(1-\delta)\}$ and $\varepsilon=\delta/4$. If $X\le\varepsilon K$,
+then $A+X\subset\{u<K(1-\delta/2)\}\cup\{u>K/(1-\delta)\}$, because $\delta\le\frac14$. The law of $T'$ is
+gamma with parameter $k=K+1$ and mean $k$, and for $0<x<1$ the Chernoff bound gives
+$\PP(T'\le k(1-x))\le e^{-kx^2/2}$ and $\PP(T'\ge k(1+x))\le e^{-kx^2/(2+2x)}$. The first event has
+$x=(1+K\delta/2)/(K+1)\ge\delta/2$. In the second, $1+x=K/((1-\delta)(K+1))$, that is,
+$x=(\delta(K+1)-1)/((1-\delta)(K+1))\ge\delta-1/(K+1)\ge\delta/2$ when $K\ge2/\delta=8/\gamma$. As
+$\delta\le\frac14$, both probabilities are at most $e^{-\delta^2K/9}$. If $X>\varepsilon K$,
+$\E[e^X;X>\varepsilon K]\le e^{-(q-1)\varepsilon K}\E e^{qX}\le e^{-\gamma\delta K/8}e^{c_1\sqrt K}$, since
+$q-1\ge\gamma/2$; and $\E e^X\le e^{c_1\sqrt K}$. Finally
+$\min(\delta^2/9,\gamma\delta/8)\ge\gamma^2/400$.
+\end{proof}
+
+\begin{lema}[(F1) and (F2)]\label{ap:F12}
+\textup{(F1)} $K^K\per D/K!=\E\,\mathcal R_b(K/T)$. \textup{(F2)} As power series in $z$,
+$\mathcal R_b(z)=h(z)\,\mathcal W_b(z)$, where the coefficients of $\mathcal W_b$ are the sums of the
+diagrams of $\prod_aF(w_a)$ with covariance $\K(z)$; by Lemma~\ref{ap:cola} the series converges on
+$|z|\le q$.
+\end{lema}
+\begin{proof}
+(F1): expanding $\per(U_K+b)$ over the sets $I,V$ of rows and columns that take $b$ gives
+$\sum_\ell(K-\ell)!\,K^{\ell-K}\sum_{|I|=|V|=\ell}\per b[I,V]$, and $\E T^{-\ell}=(K-\ell)!/K!$.
+(F2): let $w$ be a real centred Gaussian vector in $\mathbb R^{2K}$ with a small positive definite
+covariance $\Sigma_0$. Since $1+w=F(w)e^{w-w^2/2}$, completing the square,
+\[
+ \E_{\Sigma_0}\prod_a(1+w_a)=\det(I+\Sigma_0)^{-1/2}e^{\frac12\uno^\top C\uno}\,
+ \E_C\prod_aF(w_a+(C\uno)_a),\qquad C=\Sigma_0(I+\Sigma_0)^{-1}.
+\]
+Both sides are read as formal power series in the $K(2K+1)$ independent entries of the symmetric
+matrix $\Sigma_0$. The left-hand side is a finite sum of products, by Wick's rule~\cite{isserlis}. On the
+right,
+$\det(I+\Sigma_0)^{-1/2}$, $e^{\frac12\uno^\top C\uno}$, $C$ and $\mu=C\uno$ are analytic at $\Sigma_0=0$,
+and $\mu=O(\|\Sigma_0\|)$; in general $\mu\ne0$, because $C$ is positive definite. For the last factor,
+expand $G(x)=\prod_aF(x_a)$ by Taylor's formula at $0$ to
+order $2N+1$ and evaluate at $x=w+\mu$. The derivatives of $G$ grow at most like $e^{|x|^2}$, so for
+$\|C\|<\frac14$ the remainder has expectation $O(\E_C[|w+\mu|^{2N+2}e^{|w+\mu|^2}])=O(\|\Sigma_0\|^{N+1})$;
+and the expectation of the Taylor part is, by Wick's rule, the sum of the diagrams with
+covariance $C$ and with \emph{legs} $\mu_a$ (each factor $(w+\mu)_a$ contributes either a half-pair or a
+leg). Thus the formal series on the right is the asymptotic expansion of the right-hand side as
+$\Sigma_0\to0$ in the cone of positive definite matrices. This cone is open: if a finite sum $p$ of
+monomials of degree
+at most $N$ satisfies $p(tY)=O(t^{N+1})$ as $t\to0$ for every $Y$ in the cone, its homogeneous parts vanish
+on an open set, hence identically. So the two formal series coincide. Now substitute $\Sigma_0=zB_0$,
+which replaces each entry by a multiple of $z$, without constant term: $B_0\uno=0$ gives $\mu=C\uno=0$,
+so the legs and $e^{\frac12\uno^\top C\uno}$ disappear; $\det(I+zB_0)=\det(I-z^2B)$; $C=\K(z)$; and the
+left-hand side is $\mathcal R_b(z)$, because only rows pair with columns, with weight $zb_{is}$.
+\end{proof}

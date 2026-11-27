@@ -1,0 +1,25 @@
+
+\emph{The term from $h$.} With $\log h(s)=-\frac12\sum_\lambda\log(1-s^2\lambda)$ over the eigenvalues
+of $B$, we get $h''(1)/h(1)=\tr BG+2\tr B^2G^2+(\tr BG)^2$ and $\tr BG=g+t$. Hence
+$h''(1)/(2h(1))=\frac12(g+g^2)+\frac12t+gt+t_2+\frac12t^2$.
+
+\emph{Sum.} Multiplying~\eqref{eq:f1} by $n$ and adding the term from $h$, the constant part is
+$-\frac32g^2+\frac23\tau(g^2-1)+\frac12g+\frac12g^2=\fz(\tau)$. The coefficient of $t$ is
+$-3g-2(1-2\tau)/(1-\tau)+\frac12+g=\frac12-(2\tau+2-4\tau)/(1-\tau)=-\frac32$. What remains is
+\[
+ \mathrm{Rem}_R=-\tfrac34n\sum_a\mathsf d_a^2+\tfrac n2\,\mathsf d^\top\K\mathsf d
+  -\tfrac n3\Bigl[\sum_{i,i'}(B'G')_{ii'}^3+\sum_{s,s'}(BG)_{ss'}^3\Bigr]
+  +2n\sum bq^2+\tfrac{2n}3\sum q^3 .
+\]
+
+\emph{Bounds.} (1) $\sum_a\mathsf d_a^2\le\Gamma\bar\delta\cdot2t\le2\Gamma^2\bar\delta\varepsilon_R$.
+(2) $B_0$ is symmetric with spectrum in $[-\rho,\rho]$, so $\|\K\|\le\rho/(1-\rho)$ and
+$|\mathsf d^\top\K\mathsf d|\le\frac{\rho}{1-\rho}\sum_a\mathsf d_a^2$. (3) $B'G'=bGb^\top$ and
+$\|b^\top e_i\|^2=B'_{ii}=g/n$, so $|(B'G')_{ii'}|\le\Gamma g/n$; moreover
+$\sum_{i,i'}(B'G')_{ii'}^2=\tr(B'^2G'^2)\le\Gamma^2\varepsilon_R$. Thus
+$|\sum(B'G')^3|\le\Gamma^3g\varepsilon_R/n$, and the same holds for $BG$.
+(4) $|b_{is}|\le\max(1,g)/n$ and $\sum q^2=\tr(B^3G^2)\le\rho^2\Gamma^2\varepsilon_R$.
+(5) $|q_{is}|\le\|b^\top e_i\|\,\|BGe_s\|\le\sqrt{g/n}\,\Gamma\sqrt{(B^2)_{ss}}\le
+\Gamma\sqrt{g\bar\delta/n}$. Adding (1)--(5) with their factors gives $C_{\rm rem}$. The bounds for $t$
+and $t_2$ follow from $I\preceq G\preceq\Gamma I$, and $\varepsilon_R\le\|B\|\tr B\le\rho^2g$.
+\end{proof}

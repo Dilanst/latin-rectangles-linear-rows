@@ -1,0 +1,53 @@
+\section{The linear range: proof of Theorem~\ref{teo:A}}\label{sec:teoremaA}
+\begin{proposicion}[One row]\label{prop:una-fila}
+Let $0<c<1$. There are $n_A$ and $C$, depending only on $c$, such that for $n\ge n_A$ and
+$0\le m\le cn$, with $\tau=m/n$,
+\begin{equation}\label{eq:una-fila-A}
+ \Bigl|\log\E_{\mu_m}e^{Y_R}-\frac{\psi(\tau)}n\Bigr|\le\frac C{n^{3/2}} .
+\end{equation}
+\end{proposicion}
+\begin{proof}
+For $m=0$ both terms vanish. Let $m\ge1$, $\G=\G_m$ and $\eta_R=Y_R-\fz(\tau)/n$.
+
+\emph{On the good event.} If $R\in\G$, Lemma~\ref{lem:bueno}(b) gives the hypotheses of
+Lemmas~\ref{lem:fe} and~\ref{lem:filas} with $(M_0,\gamma_*)$, and $\Gamma\le(1-2^{-1/2})^{-1}$. Then
+$Y_R=W_R+\fe(nP_R)/n+r_R$ with $|r_R|\le C_{\mathcal E}/n^2$ and $|\fe(nP_R)-\fz(\tau)|\le
+C_3\varepsilon_R$. For an eigenvalue $\lambda\in[0,\rho^2]$ of $B$,
+$0\le-\log(1-\lambda)-\lambda-\lambda^2/2\le\Gamma\lambda^3/3$; summing, and using
+$\sum\lambda^3\le\|B\|\tr B^2\le\varepsilon_R^{3/2}$ (Lemma~\ref{lem:identidades}(e)),
+\[
+ 0\le W_R-\tfrac14\varepsilon_R\le\tfrac\Gamma6\,\varepsilon_R^{3/2}.
+\]
+Therefore, on $\G$,
+\begin{equation}\label{eq:eta-A}
+ \eta_R=\tfrac14\varepsilon_R+\zeta_R,\qquad
+ |\zeta_R|\le C\Bigl(\varepsilon_R^{3/2}+\frac{\varepsilon_R}n+\frac1{n^2}\Bigr),\qquad|\eta_R|\le C_1,
+\end{equation}
+the last bound because $\varepsilon_R\le\frac12$. Since $|e^x-1-x|\le\frac12x^2e^{|x|}$,
+\[
+ \Bigl|\E\bigl[e^{\eta_R};\G\bigr]-\mu_m(\G)-\tfrac14\E[\varepsilon_R;\G]\Bigr|
+ \le\E\bigl[|\zeta_R|;\G\bigr]+\tfrac12e^{C_1}\E\bigl[\eta_R^2;\G\bigr].
+\]
+By Proposition~\ref{prop:concentracion}(c) and Hölder's inequality,
+$\E\varepsilon_R^{3/2}\le(\E\varepsilon_R^2)^{3/4}\le Cn^{-3/2}$ and
+$\E\varepsilon_R\le(\E\varepsilon_R^2)^{1/2}\le C/n$, so the right-hand side is at most $Cn^{-3/2}$.
+
+\emph{Outside the good event.} By Lemma~\ref{lem:brutas}, $0\le e^{\eta_R}\le e^{M_0+1}n^{M_0/2}$ and
+$\varepsilon_R\le M_0^3$ for every $R$, and by Lemma~\ref{lem:bueno}(a),
+$\mu_m(\G^c)\le n^2e^{-2a_c^2n}$. Hence $\E[e^{\eta_R};\G^c]$, $\mu_m(\G^c)$ and $\E[\varepsilon_R;\G^c]$
+are at most $n^{-2}$ for large $n$.
+
+\emph{Conclusion.} The two paragraphs give
+$\E_{\mu_m}e^{\eta_R}=1+\frac14\E_{\mu_m}\varepsilon_R+O(n^{-3/2})$, and by
+Proposition~\ref{prop:varianza}, $\frac14\E\varepsilon_R=\frac12g^2/n+O(n^{-3/2})$. Since $g\le M_0$,
+taking logarithms gives $\log\E e^{\eta_R}=\frac12g(\tau)^2/n+O(n^{-3/2})$, which
+is~\eqref{eq:una-fila-A}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{teo:A}]
+By Lemma~\ref{lem:identidades}(a), the first inequality follows by summing~\eqref{eq:una-fila-A} over
+$m<k$. For the second, $\psi$ is of class $C^1$ on $[0,c]$, so
+$|\frac1n\psi(m/n)-\int_{m/n}^{(m+1)/n}\psi|\le\sup_{[0,c]}|\psi'|/(2n^2)$ for $m<k$; summing,
+$|\frac1n\sum_{m<k}\psi(m/n)-\varphi(k/n)|\le Ck/n^2$. If $k=\lfloor cn\rfloor$, then
+$|\varphi(k/n)-\varphi(c)|\le C/n$.
+\end{proof}

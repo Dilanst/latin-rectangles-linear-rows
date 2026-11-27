@@ -1,0 +1,71 @@
+\section{Permanent estimates}\label{sec:base}
+\subsection{The static estimate and stability under minors}
+For regular masks the static estimate of~\cite{m5} applies both before and after deleting the
+prescribed rows and columns, once the minor has been scaled. Let $\mathsf Q$ be a doubly
+stochastic matrix of order $K$, let $U_K$ have all entries $1/K$, put $b=\mathsf Q-U_K$ and set
+\[
+ \mathcal E(\mathsf Q)=\log\frac{K^K\per\mathsf Q}{K!}+\tfrac12\log\det(I-b^\top b).
+\]
+\begin{description}
+\item[$(L^*)$] \cite[Appendix~H]{m5}. For $M_0\ge1$ and $0<\gamma\le1$ there exist $K_0$ and
+$C_{\mathcal E}$ such that, if $K\ge K_0$, $\mathsf Q_{ij}\le M_0/K$ for all $i,j$ and
+$\|b\|_{\rm op}\le1-\gamma$, then $|\mathcal E(\mathsf Q)-\fe(K\mathsf Q)/K|\le C_{\mathcal E}/K^2$. Here
+$\fe=\mathfrak f(1)+h''(1)/(2h(1))$, $h(s)=\det(I-s^2b^\top b)^{-1/2}$ and
+\begin{equation}\label{eq:f1}
+ \frac{\mathfrak f(1)}K=-\frac34\sum_a\K_{aa}^2
+   +\sum_{a,a'}\Bigl(\tfrac12\K_{aa}\K_{aa'}\K_{a'a'}+\tfrac13\K_{aa'}^3\Bigr),
+\end{equation}
+where $\K=B_0(I+B_0)^{-1}$, $B_0=\bigl(\begin{smallmatrix}0&b\\ b^\top&0\end{smallmatrix}\bigr)$,
+and $a,a'$ range over the $2K$ rows and columns. Lemma~\ref{ap:Lestrella} gives a complete proof.
+\end{description}
+A mask is a square matrix $M$ with nonnegative weights
+$w_e$; its cells are the entries with $w_e>0$, and $M_e$ is the minor obtained by removing the row and
+the column of the cell $e$. Let $\mathcal K(w_0,w_1,M_0,\gamma)$ be the class of masks $M$ of size $k$,
+with weights $w_e\in\{0\}\cup[w_0,w_1]$ and total support (every cell lies on a diagonal all of whose
+entries are cells), whose doubly stochastic scaling $P$ satisfies
+$P_e\le M_0/k$ and $\|P-U_k\|_{\rm op}\le1-\gamma$. There is a threshold
+$k_H=k_H(w_0,w_1,M_0,\gamma)$ such that the following holds for every mask of this class
+with $k\ge k_H$, regular or otherwise, with constants depending only on $(w_0,w_1,M_0,\gamma)$.
+\begin{description}
+\item[Stability of the class] \cite[Section~H.1, paragraph ``Static stability $(L^{*+})$'']{m5}. For
+every cell $e$, the minor $M_e$ has a doubly stochastic scaling, which satisfies the bounds of the class
+with parameters $(2M_0,\gamma/2)$. Since a mask has a doubly stochastic scaling only if it has total
+support~\cite{sk}, $M_e\in\mathcal K(w_0,w_1,2M_0,\gamma/2)$. Lemmas~\ref{ap:escala}
+and~\ref{ap:nucleos} give a complete proof, which also covers the double minor $M_{ef}$.
+\end{description}
+Theorem~\ref{teo:S} uses only $(L^*)$ from this section. For Theorem~\ref{teo:A}, stability also
+allows $(L^*)$ to be applied at sizes $n-1$ and $n-2$ in Lemma~\ref{lem:casillas}.
+
+\subsection{Rook insertion estimates for the second proof}\label{sec:insertion-only}
+The following estimates for the rook predictor $L_T$ of~\cite{m5}, together with
+Lemma~\ref{lem:phiT}, give the proof by insertion in Section~\ref{sec:casillas}. Enlarging $k_H$
+if necessary, they hold for every mask in the class, regular or otherwise, for $k\ge k_H$,
+with constants depending only on $(w_0,w_1,M_0,\gamma)$.
+\begin{description}
+\item[(T)] \cite[Section~4 and Appendix~H]{m5}. The error $g_T(M)=\log\per M-L_T(M)$ of the rook
+predictor satisfies
+\[
+ g_T(M)=\frac{\phiT(kP)}k+R(M),\qquad|R(M)|\le\frac{C_R}{k^2},
+\]
+where $\phiT=\mathfrak F-\frac1{12}$ and $\mathfrak F$ is the functional of \cite[Section~H.1]{m5}
+recalled in the proof of Lemma~\ref{lem:phiT}. Corollary~\ref{ap:T} gives a complete proof; the
+identity behind the formula for $\phiT$ is Proposition~\ref{ap:identidad}.
+\item[Rook insertion] \cite[Theorem~H.7]{m5}. For every cell $e$,
+\[
+ w_e\,e^{L_T(M_e)-L_T(M)}=p_e(1+\hat c_e)e^{r_e},\qquad|\hat c_e|\le\frac{C_\delta}k,\quad
+ |r_e|\le\frac{C_r}{k^2},
+\]
+where $p$ is the rook stationary point of $M$: the unique point with $\sum_{e\in a}p_e=1$ on every
+line $a$, $0<p_e<\frac12$ and $p_e(1-p_e)=w_e\exp(z_i+y_j)$ for some potentials $z,y$, where $(i,j)$ is
+the position of $e$. It satisfies $p_e\le3M_0/(2k)$. Lemma~\ref{ap:Hclase} proves that, in the class,
+this point exists, is unique and satisfies this bound, and Remark~\ref{ap:dos}(a) adds a line to the
+proof of~\cite[Theorem~H.7]{m5}.
+\item[Two cells] \cite[Corollary~H.8]{m5}. For cells $e,f$ in distinct rows and columns, the ratio
+$\pi^T_{ef}=w_ew_f\,e^{L_T(M_{ef})-L_T(M)}$, where $M_{ef}=(M_e)_f$, satisfies
+\[
+ \bigl|\pi^T_{ef}-p_ep_f\{1-\mathsf G(e,f)+\hat c_e+\hat c_f\}\bigr|\le C_2'\,\frac{p_ep_f}{k^2}.
+\]
+Here $\mathsf G$ is the Green matrix of~\cite[Appendix~H]{m5} at the stationary point, and
+$|\mathsf G(e,f)|\le C_G/k$ when $e$ and $f$ share no line \cite[proof of Theorem~H.7, Step~2]{m5}.
+Remark~\ref{ap:dos}(b) adds a line to the proof of~\cite[Corollary~H.8]{m5}.
+\end{description}

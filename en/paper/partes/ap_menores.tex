@@ -1,0 +1,91 @@
+\subsection{Scaling and stability of minors}\label{ap:sec-menores}
+\noindent\emph{Minor estimates used in the main proof and in the proof by insertion.}\par
+$D$ is in the class $(M_0,\gamma)$ and has order $K$; $D^0$ is the submatrix left after removing $r$
+rows and $r$ columns, $r\in\{1,2\}$, and $K''=K-r$. Put $\kappa_1'=2\sqrt{M_0}/\gamma$ and
+$C_A=2(1+\kappa_1')^2$.
+\begin{lema}[The scaling of a minor]\label{ap:escala}
+If $K\ge88\,rM_0C_A^2$, there are potentials $z_x$ (rows) and $z_s$ (columns) with
+\[
+ \max\bigl(|z_x|,|z_s|\bigr)\le\frac{4rM_0C_A}K,\qquad
+ D''_{xs}:=e^{z_x}D^0_{xs}e^{z_s}\ \text{doubly stochastic.}
+\]
+In particular $D''_{xs}=D_{xs}(1+\varepsilon_{xs})$ with $|\varepsilon_{xs}|\le16\,rM_0C_A/K$, and $D''$
+is the doubly stochastic scaling of $D^0$, which is unique~\cite{sk}.
+\end{lema}
+\begin{proof}
+Let $z\in\mathbb R^{2K''}$ be the vector of the potentials $z_x$ of the retained rows and $z_s$ of the
+retained columns, and let $\Phi(z)$ be the vector of the row and column sums of $e^{z_x}D^0_{xs}e^{z_s}$
+minus one. The row sums and the column sums have the same total, so
+$\Phi(z)\perp u_-$, with $u_\pm=(\uno,\pm\uno)/\sqrt{2K''}$. Let $\widehat F(z)=\Phi(z)+u_-(u_-^\top z)$:
+if $\widehat F(z)=0$, then $u_-^\top z=0$ and $\Phi(z)=0$.
+
+\emph{The initial datum.} $\widehat F(0)=\Phi(0)$, whose entries are minus the deficits of the lines
+(the mass that each retained line loses with the removed ones), each at most $rM_0/K$.
+
+\emph{The derivative at $0$.} The line sums of $D^0$ are the entries of $\uno+\Phi(0)$, so
+$D\Phi(0)=I+{\rm diag}(\Phi(0))+\bigl(\begin{smallmatrix}0&D^0\\(D^0)^\top&0\end{smallmatrix}\bigr)$.
+With $D^0=b^0+\frac1KJ$, where $b^0$ is the
+restriction of $b$, and $N=\bigl(\begin{smallmatrix}0&b^0\\(b^0)^\top&0\end{smallmatrix}\bigr)$,
+\[
+ D\widehat F(0)=I+N+\tfrac{K''}Ku_+u_+^\top+\tfrac rKu_-u_-^\top+{\rm diag}(\Phi(0)),
+\]
+because $\frac1K\bigl(\begin{smallmatrix}0&J\\J&0\end{smallmatrix}\bigr)=\frac{K''}K(u_+u_+^\top-
+u_-u_-^\top)$. $N$ is a principal submatrix of $B_0$, so $\|N\|_{\rm op}\le1-\gamma$ and its columns
+have norm at most $\sqrt{2M_0/K}$; the proof of Lemma~\ref{ap:orden} then gives
+$\|N^j\|_{\infty\to\infty}\le2\sqrt{M_0}(1-\gamma)^{j-1}$ and $\|(I+N)^{-1}\|_{\infty\to\infty}\le
+1+\kappa_1'$. By the Sherman--Morrison formula, with $A_0=I+N$ positive definite and $c=K''/K\le1$,
+\[
+ (A_0+c\,u_+u_+^\top)^{-1}=A_0^{-1}-\frac{c\,A_0^{-1}u_+u_+^\top A_0^{-1}}{1+c\,u_+^\top A_0^{-1}u_+},
+\]
+and the second term has $\infty\to\infty$ norm at most
+$\|A_0^{-1}u_+\|_\infty\|A_0^{-1}u_+\|_1\le(1+\kappa_1')^2$. The rest,
+$\frac rKu_-u_-^\top+{\rm diag}(\Phi(0))$, has norm at most $2rM_0/K$. By the Neumann series,
+$\|D\widehat F(0)^{-1}\|_{\infty\to\infty}\le2C_A$ if $K\ge4rM_0C_A$.
+
+\emph{The Lipschitz constant.} On the ball $\|z\|_\infty\le\frac12$ we have $|z_x+z_s|\le1$ and
+$|e^t-e^{t'}|\le e|t-t'|$; each row of $D\Phi(z)-D\Phi(z')$ has absolute sum at most
+$2\sum_sD^0_{xs}\cdot2e\|z-z'\|_\infty\le4e\|z-z'\|_\infty$.
+
+\emph{Conclusion.} By the Newton--Kantorovich theorem in the supremum norm (as in the proof of
+Lemma~\ref{ap:Hclase}), with $\beta_0=2C_A$, $\eta_1\le\beta_0rM_0/K$ and $L=4e$: if
+$\beta_0L\eta_1\le\frac12$, that is, if $K\ge32e\,rM_0C_A^2$, there is a zero $z^*$ of $\widehat F$ with
+$\|z^*\|_\infty\le2\eta_1=4rM_0C_A/K\le\frac12$. Then $|z_x+z_s|\le8rM_0C_A/K\le1$ and
+$|e^t-1|\le2|t|$. Uniqueness of the doubly stochastic scaling is the theorem of Sinkhorn and
+Knopp~\cite{sk}.
+\end{proof}
+
+\begin{lema}[The class of the minor and the change of the kernels]\label{ap:nucleos}
+In the situation of Lemma~\ref{ap:escala}, let $b''=D''-U_{K''}$ and let $\K''$ be its propagator.
+There are $K_2$ and $C_2$, depending only on $(M_0,\gamma)$, such that for $K\ge K_2$:
+\begin{itemize}
+\item[(a)] $D''$ belongs to the class $(2M_0,\gamma/2)$;
+\item[(b)] for all retained lines $a,a'$, retained rows $x$ and retained columns $s$,
+\[
+ |b''_{xs}-b_{xs}|\le\frac{C_2}{K^2},\qquad|\K''_{aa'}-\K_{aa'}|\le\frac{C_2}{K^2},\qquad
+ \bigl|(b''^\top b'')_{ss}-B_{ss}\bigr|+\bigl|(b''b''^\top)_{xx}-B'_{xx}\bigr|\le\frac{C_2}{K^2}.
+\]
+\end{itemize}
+\end{lema}
+\begin{proof}
+By Lemma~\ref{ap:escala}, $|D''_{xs}-D_{xs}|\le(M_0/K)(16rM_0C_A/K)$, and
+$0\le\frac1{K''}-\frac1K\le2r/K^2$; this is the first bound of (b), with $c_E=16rM_0^2C_A+2r$. Let
+$E=B_0''-N$, with $N$ the principal submatrix of $B_0$ on the retained lines. Each row of $E$ has $K''$
+nonzero entries of modulus at most $c_E/K^2$, so $\|E\|_{\rm op}\le c_E/K$ and
+$\|b''\|_{\rm op}\le1-\gamma+c_E/K\le1-\gamma/2$ if $K\ge2c_E/\gamma$. The entries of $D''$ are at most
+$2M_0/K''$. This is (a).
+
+Let $o$ be the set of the $2r$ removed lines and $c$ that of the retained ones, and let $B_{co}$,
+$B_{oc}$ and $B_{oo}$ be the blocks of $B_0$ between them (so $N=B_{cc}$). By the Schur complement
+formula, the retained block of $(I+B_0)^{-1}$ is $(I+N-F)^{-1}$ with $F=B_{co}(I+B_{oo})^{-1}B_{oc}$.
+The entries of $B_0$ are at most $M_0/K$, so $\|(I+B_{oo})^{-1}\|\le2$ for $K\ge4rM_0$, and
+$|F_{aa'}|\le(2r)^2(M_0/K)^2\cdot2=8r^2M_0^2/K^2$. Since $(I+B_0'')^{-1}=(I+N+E)^{-1}$,
+\[
+ (I+B_0'')^{-1}-\bigl[(I+B_0)^{-1}\bigr]_{cc}=-(I+B_0'')^{-1}(E+F)\bigl[(I+B_0)^{-1}\bigr]_{cc}.
+\]
+Each entry of the right-hand side is at most $\|(I+B_0'')^{-1}\|_{\infty\to\infty}\,\max|E+F|\,
+\|(I+B_0)^{-1}\|_{1\to1}$. By Lemma~\ref{ap:orden}, applied to $D$ and to $D''$ (class
+$(2M_0,\gamma/2)$), these norms are at most $1+4\sqrt{2M_0}/\gamma$ and $1+2\sqrt{M_0}/\gamma$. As
+$\K=I-(I+B_0)^{-1}$, this gives the second bound. For the third,
+$(b''^\top b'')_{ss}-B_{ss}=\sum_{x\in c}(b''^2_{xs}-b^2_{xs})-\sum_{x\in o}b_{xs}^2$, with $K''$ terms of
+modulus at most $(4M_0/K)(c_E/K^2)$ and $r$ terms of modulus at most $M_0^2/K^2$; the rows are alike.
+\end{proof}

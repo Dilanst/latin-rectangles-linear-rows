@@ -1,0 +1,87 @@
+\section{Permanent estimates for masks and their minors}
+\label{app:pruebas}\suppressfloats[t]
+The estimates in this appendix come from the analysis of the rook model in~\cite[Appendix~H]{m5}.
+Table~\ref{tab:ap-pasos} links each step in that analysis to its proof here.
+
+\paragraph{The static estimate and its application to minors.}
+Lemmas~\ref{ap:orden}--\ref{ap:Lestrella} give the static estimate $(L^*)$.
+For Lemma~\ref{lem:casillas}, continue directly to Lemmas~\ref{ap:escala} and~\ref{ap:nucleos},
+which give the scaling and stability of the minors. Table~\ref{tab:ap-pasos} identifies these
+calculations as steps S1, S2 and S6.
+
+\paragraph{Estimates for rook insertion.}
+The intervening results, from Lemma~\ref{ap:Hclase} to Corollary~\ref{ap:T}, concern the rook
+point and the error of its predictor. Remark~\ref{ap:dos} discusses the one- and two-cell
+insertion estimates of~\cite[Theorem~H.7 and Corollary~H.8]{m5}.
+Lemma~\ref{ap:estab} and Proposition~\ref{ap:R0} give a sharper pair estimate than either proof
+of Lemma~\ref{lem:casillas} requires.
+
+\begin{table}[tp]
+\centering
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}L{.05\linewidth}L{.40\linewidth}L{.28\linewidth}L{.19\linewidth}@{}}
+\toprule
+& Estimate or identity & Source in~\cite{m5} & Proof here\\ \midrule
+S1 & In the proof of $(L^*)$: the bounds for the propagator, the bound $2j(j\Lambda/K)^j$ for the
+classes of excess $j\ge2$, the tail of the interpolant and the region outside the window &
+Appendix~H, paragraph ``The static estimate $(L^*)$'' & Lemmas~\ref{ap:orden}--\ref{ap:F12} and
+Proposition~\ref{ap:F3}\\
+S2 & The average over $K/T$ that turns the expansion of $\mathcal W_b$ into $(L^*)$ & The same
+paragraph, the display for $\mathcal E(D)$ & Lemma~\ref{ap:Lestrella}\\
+S3 & The rook point of a mask of $\mathcal K$ exists, is unique, satisfies (H) with
+$(\frac32M_0,0.88\gamma)$ and $p_e/P_e=1+O(1/k)$ & Section~4, paragraph ``The class and two
+operations''; Theorem~H.7, the statement for $\mathcal K$ & Lemma~\ref{ap:Hclase}\\
+S4 & $\Delta=\delta_1/k+O(k^{-2})$ with constants of the class & Section~H.1, before the formula
+for~$\bar e$ & Lemmas~\ref{ap:Delta} and~\ref{ap:d1}\\
+S5 & The identity $\fe+\delta_1=\phiT$ (``on every grid'') & Section~H.1, after the formula
+for~$\bar e$ & Proposition~\ref{ap:identidad}\\
+S6 & The scaling of a minor: potentials $O(1/k)$, class $(2M_0,\gamma/2)$, kernels changing by
+$O(k^{-2})$ & Section~H.1, paragraph ``Static stability $(L^{*+})$''; Section~H.3, first paragraph &
+Lemmas~\ref{ap:escala} and~\ref{ap:nucleos}\\
+S7 & ``Removing the indices from the normalized contractions gives''
+$|\mathfrak F(M_{ef})-\mathfrak F(M)|=O(k^{-1})$ & Section~H.3, first paragraph &
+Lemma~\ref{ap:estab} and Proposition~\ref{ap:R0}\\
+\bottomrule
+\end{tabular}
+\refstepcounter{table}\label{tab:ap-pasos}\par\smallskip
+\textbf{Table \thetable.} Permanent estimates and identities used in the appendix.
+\end{table}
+
+\paragraph{Uniform bounds and explicit constants.}
+For all seven steps, the constants depend only on $(M_0,\gamma)$; the bound for the classes of excess $j$
+has an explicit constant and is smaller by the factor $4j$ (Lemma~\ref{ap:clases}), and the threshold
+for the rook point is smaller than that of~\cite[Theorem~H.7]{m5} (Lemma~\ref{ap:Hclase}). The identity
+$\fe+\delta_1=\phiT$, which~\cite[Section~H.1]{m5} justifies in a single sentence, holds for every
+doubly stochastic matrix $D$ with $\|D-U_k\|_{\rm op}<1$, and its proof does not use positivity
+(Proposition~\ref{ap:identidad}); so (T) holds exactly as stated in~\cite{m5}
+(Corollary~\ref{ap:T}), and Remark~\ref{ap:sinidentidad} gives a route
+to (R0) that avoids the identity. Proposition~\ref{ap:R0} proves (R0) with constants that depend only
+on $(M_0,\gamma)$. Remark~\ref{ap:dos} gives details of the one- and two-cell insertion estimates
+and checks two constants in the one-cell argument.
+
+\paragraph{Notation.} The notation of this appendix follows~\cite{m5}; it is local and overrides that
+of the rest of the paper. $D$ is a doubly stochastic matrix of order $K$ (the matrix $\mathsf Q$ of
+Section~\ref{sec:base}), $U_K$ the matrix with all entries $1/K$, $b=D-U_K$, $B=b^\top b$ and
+$B'=bb^\top$. The class $(M_0,\gamma)$, with $M_0\ge1$ and $0<\gamma\le1$, consists of the $D$ with
+entries at most $M_0/K$ and $\|b\|_{\rm op}\le1-\gamma$; it is the class of~\cite[Section~4, paragraph
+``The class and two operations'']{m5}. Then $|b_{is}|\le M_0/K$, because the entries of $b$ lie in
+$[-1/K,(M_0-1)/K]$, and the absolute values of $b$ sum to at most $2$ on every line. A mask of size
+$K$ belongs to the class $\mathcal K(w_0,w_1,M_0,\gamma)$ of Section~\ref{sec:base} if and only if its
+weights lie in $\{0\}\cup[w_0,w_1]$, it has total support and its doubly stochastic scaling belongs to
+the class $(M_0,\gamma)$. The matrix
+$B_0=\bigl(\begin{smallmatrix}0&b\\ b^\top&0\end{smallmatrix}\bigr)$ has order $2K$; its rows and
+columns, the \emph{lines}, are the $K$ rows and the $K$ columns of $D$, and
+$\|B_0\|_{\rm op}=\|b\|_{\rm op}$. As in~\cite[Appendix~H]{m5}, $\K(z)=zB_0(I+zB_0)^{-1}$ and
+$\K=\K(1)$,
+\[
+ \mathcal R_b(z)=\sum_{\ell=0}^Kz^\ell\sum_{|I|=|V|=\ell}\per b[I,V],\qquad h(z)=\det(I-z^2B)^{-1/2},
+ \qquad\mathcal W_b=\mathcal R_b/h,
+\]
+$f_m(s)$ is the coefficient of $t^m$ in $\mathcal W_b(st)$ and $f_m^{(j)}(s)$ its part of excess $j$
+(edges minus vertices of the diagrams of the expansion (F2) of Lemma~\ref{ap:F12}). We fix
+\[
+ \delta=\tfrac\gamma4,\qquad r_0=1+\tfrac\gamma4,\qquad q=(1+\delta)r_0\le\tfrac{25}{16},\qquad
+ \theta=q(1-\gamma)\le1-\tfrac\gamma2 .
+\]
+Unless stated otherwise, constants $C,c$ depend only on $(M_0,\gamma)$ and may change from line to line.

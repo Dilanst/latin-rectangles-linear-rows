@@ -1,0 +1,32 @@
+\section{One and two cells of a regular mask}\label{sec:casillas}
+\begin{lema}[One and two cells]\label{lem:casillas}
+Let $M_0\ge1$ and $0<\gamma\le1$. There are $n_U$ and $C_U$, depending only on $(M_0,\gamma)$, with the
+following property. Let $n\ge n_U$ and let $M$ be a binary mask of size $n$, regular of degree $\ell$,
+with $n/\ell\le M_0$ and $\|M/\ell-U\|_{\rm op}\le1-\gamma$. Then:
+\begin{enumerate}
+\item[(a)] for every cell $e$ of the support, $\dfrac{\per M_e}{\per M}=\dfrac{1+\theta_e}{\ell}$ with
+$|\theta_e|\le\dfrac{C_U}n$;
+\item[(b)] for cells $e,f$ of the support in distinct rows and columns,
+$\dfrac{\per M_{ef}}{\per M}=\dfrac{1+\theta_{ef}}{\ell^2}$ with $|\theta_{ef}|\le\dfrac{C_U}n$.
+\end{enumerate}
+These ratios are the probabilities that a uniform perfect matching of $M$ contains $e$, or contains
+both $e$ and $f$.
+\end{lema}
+\input{partes/casillas_estatica}
+\input{partes/casillas_insercion}
+\begin{observacion}
+A sharper form of (b) is proved in \cite[Appendix~H.3]{m5}, and with constants that depend only on
+$(M_0,\gamma)$ in Proposition~\ref{ap:R0}: the error of
+$p_ep_f\{1-\mathsf G(e,f)+\hat c_e+\hat c_f\}$ as an approximation of $\per M_{ef}/\per M$ is
+$O(n^{-4})$. Here the relative error $O(1/n)$ suffices.
+\end{observacion}
+
+\begin{lema}[Conditional law of a row]\label{lem:condicional}
+Under $\mu_m$ with $m\ge1$, and given the other rows, which form a rectangle $R^{-r}\in\Lat_{m-1,n}$,
+the row $\sigma_r$ is a uniform perfect matching of the mask $M_{R^{-r}}$, which is binary and regular
+of degree $n-m+1$.
+\end{lema}
+\begin{proof}
+$R$ is a Latin rectangle if and only if $R^{-r}$ is one and $\sigma_r(i)\notin S_i(R^{-r})$ for all
+$i$.
+\end{proof}

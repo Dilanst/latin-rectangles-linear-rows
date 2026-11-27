@@ -1,0 +1,126 @@
+\subsection{Stability of the rook correction under deletion}
+\label{ap:sec-estabilidad}
+\noindent\emph{Further estimates for the insertion approach.}\par
+\begin{lema}[Stability of $\mathfrak F$]\label{ap:estab}
+In the situation of Lemma~\ref{ap:escala}, with $r\le2$ and $K\ge K_2$,
+$|\mathfrak F(K''D'')-\mathfrak F(KD)|\le C_4/K$, with $C_4$ depending only on $(M_0,\gamma)$.
+\end{lema}
+\begin{proof}
+Write $\mathfrak F(KD)$ as in Lemma~\ref{ap:formas}(b) and its proof. Each of its nine terms has
+the form $K^\varepsilon\sum_{i_1,\dots,i_\nu}X^{(1)}\cdots X^{(m)}$ with
+$\varepsilon+\nu=m$, where each factor $X^{(l)}$ is an entry of $b$, $\sfP$, $\sfP'$, $W$ or $Y$, or a
+coordinate of $u$ or $u'$, indexed by some of the $i$'s: $t_2=\sum\sfP^2$ and
+$j_0=\sum_s(\sfP_{ss}-d_s)$ have $\varepsilon=0$, $K|u'|^2$ and $K|u|^2$ have
+$(\varepsilon,\nu,m)=(1,1,2)$, the other five
+have $(1,2,3)$, and $j_0^2$ is a square. Since $(I+B_0)^{-1}=\bigl(\begin{smallmatrix}G'&-W\\
+-W^\top&G\end{smallmatrix}\bigr)$, the blocks of $\K$ are $-\sfP'$, $W$, $W^\top$ and $-\sfP$. By
+Lemma~\ref{ap:orden}, every factor is at most $C/K$ in modulus, for $D$ and for $D''$ (which lies in
+the class $(2M_0,\gamma/2)$); hence every term is at most a constant. By Lemma~\ref{ap:nucleos}(b),
+on the retained lines every factor changes by at most $2C_2/K^2$: so the change of the terms
+with all indices retained is at most $K^{\varepsilon+\nu}\,m\,(C/K)^{m-1}\,2C_2/K^2=O(1/K)$. The terms
+with an index on one of the $2r$ removed lines number at most $2r\nu K^{\nu-1}$, and they contribute
+$O(K^{\varepsilon+\nu-1-m})=O(1/K)$. Finally, replacing the prefactor $K$ by $K''=K-r$ changes a
+term of size $O(1)$ by $O(1/K)$.
+\end{proof}
+
+\begin{proposicion}[(R0) with uniform constants]\label{ap:R0}
+Let $M$ be a binary mask of $\mathcal K$ of size $k$, with scaling $P$ in the class $(M_0,\gamma)$, and
+let $e,f$ be cells of its support in distinct rows and columns. There are $k_0$ and $C_{R0}$, depending
+only on $(M_0,\gamma)$, such that for $k\ge k_0$
+\begin{gather*}
+ |g_T(M_{ef})-g_T(M)|+|g_T(M_e)-g_T(M)|\le\frac{C_{R0}}{k^2},\\
+ \Bigl|\frac{\per M_{ef}}{\per M}-p_ep_f\bigl\{1-\mathsf G(e,f)+\hat c_e+\hat c_f\bigr\}\Bigr|
+ \le\frac{C_{R0}}{k^4}.
+\end{gather*}
+\end{proposicion}
+\begin{proof}
+By Lemma~\ref{ap:Hclase}, $M$ satisfies (H) with $(\frac32M_0,0.88\gamma)$. The scaling $P''$ of
+$M_{ef}$ is the scaling of the corresponding minor of $P$ (scalings are unique, and diagonal
+scalings commute with taking minors); by Lemmas~\ref{ap:escala} and~\ref{ap:nucleos} with $r=2$, it
+lies in the class $(2M_0,\gamma/2)$, so $M_{ef}$ is a binary mask of $\mathcal K$ with these constants.
+By Corollary~\ref{ap:T}, applied to $M$ and to $M_{ef}$,
+\[
+ g_T(M_{ef})-g_T(M)=\frac{\mathfrak F((k-2)P'')-\mathfrak F(kP)}{k-2}
+ +\phiT(kP)\Bigl(\frac1{k-2}-\frac1k\Bigr)+R(M_{ef})-R(M),
+\]
+which is $O(k^{-2})$ by Lemma~\ref{ap:estab}, by $|\phiT(kP)|\le C$ (its proof bounds each term of
+$\mathfrak F$) and by $|R|\le C/k^2$; the minor $M_e$ is the case $r=1$. In a binary mask,
+$\per M_{ef}/\per M=\pi^Te^{g_T(M_{ef})-g_T(M)}$ exactly~\cite[Section~H.3]{m5}, and $\pi^T\le C/k^2$;
+so $|\per M_{ef}/\per M-\pi^T|\le C/k^4$. Finally
+$|\pi^T-p_ep_f\{1-\mathsf G(e,f)+\hat c_e+\hat c_f\}|\le C/k^4$ by the two-cell
+corollary~\cite[Corollary~H.8]{m5}, whose constants depend only on the constants of (H).
+\end{proof}
+
+\begin{observacion}[A route that avoids Proposition~\ref{ap:identidad}]\label{ap:sinidentidad}
+By~\cite[Appendix~H, paragraph ``The G1 reduction'']{m5} and Lemmas~\ref{ap:Lestrella}
+and~\ref{ap:Delta}, $g_T(M)=\Phi(P)/k+O(k^{-2})$ with
+$\Phi(P)=\fe(kP)+\delta_1^*(P)$, without the closed form of the coefficient. By
+Lemma~\ref{ap:formas}(a) and~(c),
+$\fe$ and $\delta_1^*$ are sums of terms of the same kind as those of $\mathfrak F$ (the vectors
+$\zeta$ and $\zeta'$ have coordinates $O(1/K)$ that change by $O(K^{-2})$), so the proof of
+Lemma~\ref{ap:estab} applies to $\Phi$, and the proof of Proposition~\ref{ap:R0} goes through with
+$\Phi(P)$ in place of $\phiT(kP)$.
+\end{observacion}
+
+\begin{observacion}[Green matrix bounds and constants in rook insertion]\label{ap:dos}
+This remark uses the notation of the proofs in~\cite[Section~H.4]{m5}.
+(a) \emph{Bounds after deletion.} In Step~4 of the proof of~\cite[Theorem~H.7]{m5},
+$p'_e\le1.09\,p_e\le\frac54C_p/(k-1)$ and, on $v_I^\perp$, $S'(\tau')\ge0.9(\gamma_A-\bar\tau)$
+with $\bar\tau\le\frac76C_p/k\le\gamma_A/58$, because $k\ge34K_GC_p/\gamma_A$ and $K_G\ge2$; so the least
+eigenvalue is at least $0.9(1-\frac1{58})\gamma_A\ge0.88\gamma_A$.
+
+(b) \emph{Change in the Green matrix.} For~\cite[Corollary~H.8]{m5}, we bound the change in
+$\mathsf G(f,e'')$ from $p$ to $p'$ after deleting one row and one column. Let $c$ index the retained lines
+and $o$ the two deleted lines. All constants below depend only on $(C_p,\gamma_A)$.
+For a retained support cell $h$, Step~4 of the proof of~\cite[Theorem~H.7]{m5} bounds the change
+in its log weight parameter by $O(k^{-1})$. Along this change $dp/ds=\tau$ and
+$\tau/p=(1-p)/(1-2p)=O(1)$, so $|p'_h-p_h|=O(p_h/k)=O(k^{-2})$. Both weights vanish off the support. Write
+$u(t)=t^2/(1-2t)$, so $\tau_h=p_h+u(p_h)$. The unit line sums give, for each retained line $a$,
+\[
+ (S_T)_{aa}=1+\sum_{h\ni a}u(p_h),\qquad
+ (S'_T)_{aa}=1+\sum_{h\ni a,\ h\ {\rm retained}}u(p'_h).
+\]
+On the range of $p,p'=O(k^{-1})$ we have $u'=O(k^{-1})$. Each retained summand thus changes by
+$O(k^{-3})$, and the single deleted summand is $O(k^{-2})$. The diagonal change is $O(k^{-2})$.
+Off the diagonal, each retained Hessian entry is zero on like lines and is $\tau_h$ on opposite
+lines, where $|\tau'_h-\tau_h|=O(k^{-2})$.
+
+Set $A=S_T+\Pi$, $A'=S'_T+\Pi'$ and $v_c=v|_c$. Then
+$\Pi' - \Pi_{cc}=v_cv_c^\top/(2k(k-1))$ since $\Pi'=v_cv_c^\top/(2(k-1))$.
+Write $\|\cdot\|_{\max}$ for the largest absolute entry. The preceding bounds give
+$\|A'-A_{cc}\|_{\max}\le d/k^2$. The same line sums and $u(p_h)=O(k^{-2})$ give
+$\|H-I\|_{\max}\le b/k$ for $H=A,A'$, with class constants $b,d$.
+By (H) and (a), both matrices have least eigenvalue at least $\delta=0.88\gamma_A$.
+Each row of $H-I$ has Euclidean norm at most $b\sqrt{2k}/k$.
+Using $H^{-1}=I-(H-I)H^{-1}$, $\|H^{-1}\|_{\rm op}\le1/\delta$ and
+$\|x\|_1\le\sqrt{2k}\|x\|_2$, we bound every absolute row sum of $H^{-1}$ by
+$L=1+2b/\delta$. Symmetry gives the same bound for the columns.
+
+Put $F=A_{co}A_{oo}^{-1}A_{oc}$. Each row of $A_{co}$ has two entries bounded by $b/k$,
+and $A_{oo}\ge\delta I$, so $\|F\|_{\max}\le2b^2/(\delta k^2)$. The Schur complement gives
+$V=(A^{-1})_{cc}=(A_{cc}-F)^{-1}$. The resolvent identity and the absolute row and column
+sums of $(A')^{-1}$ and $V$ give
+\[
+ (A')^{-1}-V=-(A')^{-1}(A'-A_{cc}+F)V,\qquad
+ \|(A')^{-1}-V\|_{\max}\le C/k^2,\quad C=L^2(d+2b^2/\delta).
+\]
+The pseudoinverses are $S_T^\dagger=A^{-1}-\Pi$ and $(S'_T)^\dagger=(A')^{-1}-\Pi'$.
+Both $\Pi_{cc}$ and $\Pi'$ annihilate every retained cell incidence vector, since its row and
+column have opposite signs in $v_c$. Thus the change in the cell Green function is
+$a_f^\top((A')^{-1}-V)a_{e''}$, a sum of four entries bounded by $C/k^2$ each.
+This includes $f=e''$ and cells sharing one line. Its contribution in absolute value is at most
+\[
+ \frac{4C}{k^2}\sum_{e''\ {\rm retained}}\tau_{e''}|\varepsilon_{e''}|
+ \le \frac{4C}{k^2}\cdot\frac76 k\cdot\frac{4g_G+5C_p}{k}=O(k^{-2}).
+\]
+Here Step~3 of the proof of~\cite[Theorem~H.7]{m5} bounds $|\varepsilon_{e''}|$ by
+$(4g_G+5C_p)/k$, and $\sum_h\tau_h\le\frac76\sum_hp_h=\frac76 k$ since $p_h\le\frac18$.
+
+(c) \emph{Constants in the insertion estimate.} In Step~4 of the proof of~\cite[Theorem~H.7]{m5},
+``$d\tau/d\sigma\le1.8\tau$'' would give the
+Lipschitz constant $2\cdot2\cdot1.8\cdot\frac76e^{1.8/8}\approx10.5$ rather than $9$; but for $k\ge k_1$ one
+has $p_e\le\frac1{41}$ and $d\tau/d\sigma\le1.07\tau$, and the constant is below $6$. The
+Newton--Kantorovich condition holds with either. In Step~3, the bound $\dot\tau-1\le3p$, with
+$\dot\tau-1=2p(1-p)/(1-2p)^2$, is equivalent to $12p^2-10p+1\ge0$, that is, to
+$p\le(5-\sqrt{13})/12=0.1162\ldots$; Step~1 gives only $p\le\frac18$, but $k\ge k_1$ gives $p\le\frac1{41}$.
+\end{observacion}

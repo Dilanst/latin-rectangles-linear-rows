@@ -2,10 +2,11 @@
 
 Dilan Steven Mejia
 
-Este repositorio reúne la formalización en Lean 4 de los resultados principales del artículo.
+Este repositorio reúne el artículo y la formalización en Lean 4 de sus resultados principales.
 
 | Carpeta | Contenido |
 |---|---|
+| `en/paper/` | El artículo, en inglés: fuentes LaTeX, que se compilan con XeLaTeX, las figuras con sus programas y el PDF |
 | `lean/` | El proyecto Lean 4 (Lean 4.27.0, Mathlib `a3a10db0`): fuentes, objetivos, comprobación y huellas de los enunciados |
 
 ## Resultados verificados

@@ -1,0 +1,51 @@
+
+\emph{Step 5: the main term.} By the symmetry between rows, the $m(m-1)$ terms of
+$\cod=\sum_{r\ne r'}\uno[\sigma_r(1)=\sigma_{r'}(2)]$ have the same mean, $1/(n-1)$. Hence
+$\E\alpha_r=\E\beta_r=\tau'$ with $\tau'=(m-1)/(n-1)$, and $|\tau'-\tau|\le1/(n-1)$. Let
+$\bar w=\E w_r$. By Step~4, $|\alpha_r-\bar w/\ell|\le|w_r-\bar w|/\ell+C_U/\ell$ on $\G$, with $1+M_0$ in
+place of $C_U/\ell$ outside $\G$. Moreover $w_r=m-1-\cod(R)+c_r$ with $0\le c_r\le2$, and $\Var\cod\le n$ by
+Proposition~\ref{prop:li}; hence $\Var w_r\le2n+2$. With $\ell\ge(1-c)n$ and Lemma~\ref{lem:bueno}(a),
+\[
+ \Var\alpha_r\le\E\Bigl(\alpha_r-\frac{\bar w}\ell\Bigr)^2\le\frac{2\Var w_r}{\ell^2}+\frac{2C_U^2}{\ell^2}
+ +2(1+M_0)^2\,\mu_m(\G^c)\le\frac Cn,
+\]
+and the same holds for $\beta_r$. Since $\E[\alpha_r(1-\alpha_r)]=\tau'(1-\tau')-\Var\alpha_r$ and
+$\E|\kappa_r|\le C/n+\mu_m(\G^c)$,
+\[
+ \E\bigl[\alpha_r(1-\alpha_r)+\beta_r(1-\beta_r)+2\kappa_r\bigr]=2\tau(1-\tau)+O(1/n).
+\]
+Finally, $1/\lamR=m\ell/(2(n-1))\le n$ and $|m\ell/(n-1)-n\tau(1-\tau)|=m(2n-m)/(n(n-1))\le4$. The first
+term of~\eqref{eq:identidad-B1} is therefore $n\tau^2(1-\tau)^2+O(1)$.
+
+\emph{Step 6: the error term.} Since $\E|\bar Z|\le(\Var\cod)^{1/2}\le\sqrt n$, Step~4 and the
+Cauchy--Schwarz inequality give
+\[
+ \bigl|\E[\bar Z\,\xi]\bigr|\le\frac{2C_U}\ell\,\E|\bar Z|+4M_0\,\E\bigl[|\bar Z|;\G^c\bigr]
+ \le\frac{2C_U\sqrt n}{\ell}+4M_0\sqrt n\,\mu_m(\G^c)^{1/2}\le\frac C{\sqrt n},
+\]
+and, with $1/\lamR\le n$, the second term of~\eqref{eq:identidad-B1} is $O(\sqrt n)$. This proves the
+first bound.
+
+\emph{Step 7: $F_R$ and $\varepsilon_R$.} $\E X_{12}^2=\Var\cod+(md/(n(n-1)))^2$, and the last term is
+at most $\frac14$. By the symmetry between columns, $\E F_R=n(n-1)\E X_{12}^2$, which differs from
+$n^3\tau^2(1-\tau)^2$ by at most $n^2(C\sqrt n+\frac14)+n^2$. By Lemma~\ref{lem:identidades}(c),
+$\E\varepsilon_R=g^2/n+\E F_R/d^4$, and $n^3\tau^2(1-\tau)^2/d^4=g^2/n$; the error is at most
+$Cn^{5/2}/((1-c)n)^4$. If $m=1$, then $F_R<1$ and $g=1/(n-1)$, so both $\E\varepsilon_R$ and $2g^2/n$
+are $O(n^{-3})$.
+\end{proof}
+
+\begin{observacion}[Li's count]\label{obs:B}
+By the variance formula of Proposition~\ref{prop:li}, Proposition~\ref{prop:varianza} is equivalent to
+\[
+ \E\nu=\frac{m(m-1)d}{n-1}-(n-1)\Var\cod=\frac{m^3d}{n^2}+O(n^{3/2}),
+\]
+uniformly in $m\le cn$: on average, both endpoints of a path of $\Dg_h$ lie in $S_2$ with the frequency
+that independence would give.
+\end{observacion}
+\begin{observacion}[The two pairs]
+Li's pair has an exact regression, but its variance is expressed through $\E\nu$, which is not computed
+directly. The pair that resamples a row has a regression with an error term, $\xi$; in exchange,
+its second moment $\E\Delta^2$ is computed from the probabilities of one and of two cells. The first
+pair gives the concentration and the second one the variance; the second argument uses the first
+twice, for $\Var\cod=O(n)$ and for the good event.
+\end{observacion}

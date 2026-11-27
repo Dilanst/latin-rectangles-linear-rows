@@ -1,0 +1,75 @@
+\subsection{The spectral gap}\label{sec:clase}
+\begin{lema}[Entry into the class]\label{lem:entrada}
+Let $R\in\Lat_{m,n}$ with $m\le cn$ and $c<1$. Then $P_R$ is doubly stochastic with entries at most
+$M_0/n$, where $M_0=1/(1-c)$, and $M_R$ is binary, $d$-regular and has total support. Moreover:
+\begin{enumerate}
+\item[(a)] If $c<1/2$, then $\|P_R-U\|_{\rm op}\le c/(1-c)=1-\gamma_c$ with
+$\gamma_c=(1-2c)/(1-c)>0$, for every $R$. Thus every residual mask satisfies the hypotheses of $(L^*)$
+and belongs to $\mathcal K(1,1,M_0,\gamma_c)$, with no assumption on $R$.
+\item[(b)] In general, $\|P_R-U\|_{\rm op}\le\varepsilon_R^{1/4}$. If $F_R\le c_1n^4$ with
+$c_1=(1-c)^4/4$ and $n\ge4c^2/(1-c)^2$, then $\varepsilon_R\le\frac12$ and
+$\|P_R-U\|_{\rm op}\le2^{-1/4}$, so the same conclusions hold with $\gamma=1-2^{-1/4}>0.159$.
+\item[(c)] The bound in (a) is attained: if $m$ divides $n$ and the columns are grouped into $n/m\ge2$
+blocks of $m$ columns, each of them a Latin square on its own set of symbols, then
+$\|P_R-U\|_{\rm op}=g$. For $c=1/2$ the mask splits into two blocks and there is no gap.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+The entries of $P_R$ are $0$ or $1/d\le M_0/n$. A regular binary matrix has total support,
+because its cells split into perfect matchings by Kőnig's theorem~\cite{konig}. Part (a) and the first
+claim of (b) are Lemma~\ref{lem:identidades}(e). For (b), by Lemma~\ref{lem:identidades}(c),
+$\varepsilon_R\le c^2/((1-c)^2n)+c_1/(1-c)^4\le\frac14+\frac14$. (c) In that example $A$ is block
+diagonal with blocks $J_m$; a vector that is constant on each block and orthogonal to $\uno$ is an
+eigenvector of $A$ with eigenvalue $m$, so $\|b\|=m/d$.
+\end{proof}
+
+\subsection{The value of the coefficient}\label{sec:fe}
+Recall that $\fz(\tau)=-\tau(1+\tau)/(6(1-\tau)^2)$.
+\begin{lema}[The coefficient on a residual mask]\label{lem:fe}
+Let $R\in\Lat_{m,n}$ with $1\le m<n$ and $\rho=\|b\|_{\rm op}<1$. Let $\Gamma=(1-\rho^2)^{-1}$,
+$G=(I-B)^{-1}$, $t=\tr(B^2G)$ and $t_2=\tr(B^2G^2)$. Then
+\begin{equation}\label{eq:fe-exacta}
+ \fe(nP_R)=\fz(\tau)-\tfrac32\,t+t_2+\tfrac12\,t^2+\mathrm{Rem}_R,\qquad
+ |\mathrm{Rem}_R|\le C_{\rm rem}\,\varepsilon_R,
+\end{equation}
+with $C_{\rm rem}=\bigl(\tfrac32+\tfrac{\rho}{1-\rho}\bigr)\Gamma^2n\bar\delta+\tfrac23\Gamma^3g
++2\max(1,g)\rho^2\Gamma^2+\tfrac23\Gamma^3\rho^2\sqrt{g\,n\bar\delta}$ and
+$n\bar\delta=g^2/n+2g^3/(1-\tau)$. Since $\varepsilon_R\le t\le\Gamma\varepsilon_R$,
+$\varepsilon_R\le t_2\le\Gamma^2\varepsilon_R$ and $\varepsilon_R\le\rho^2g$,
+\[
+ |\fe(nP_R)-\fz(\tau)|\le C_3\,\varepsilon_R,\qquad
+ C_3=\tfrac32\Gamma+\Gamma^2\bigl(1+\tfrac12\rho^2g\bigr)+C_{\rm rem}.
+\]
+If $\tau\le c<1$ and $\rho\le1-\gamma$, then $C_3$ is bounded by a constant that depends only on
+$(c,\gamma)$.
+\end{lema}
+\begin{proof}
+Let $G'=(I-B')^{-1}$. Inverting by blocks, and using $bG=G'b$,
+\[
+ \K=I-(I+B_0)^{-1}=\begin{pmatrix}-B'G'&bG\\ b^\top G'&-BG\end{pmatrix},
+\]
+which is symmetric. Since $B'G'=B'+B'^2G'$, Lemma~\ref{lem:identidades}(c) gives
+$\K_{aa}=-g/n-\mathsf d_a$ on the $2n$ lines, with $\mathsf d_i=(B'^2G')_{ii}$ for the columns of $R$
+and $\mathsf d_s=(B^2G)_{ss}$ for the symbols. We have $0\le\mathsf d_a\le\Gamma\bar\delta$, because
+$0\preceq B'^2G'\preceq\Gamma B'^2$, and $\sum_a\mathsf d_a=\tr(B'^2G')+\tr(B^2G)=2t$, because
+$bb^\top$ and $b^\top b$ have the same nonzero eigenvalues. We evaluate the three sums
+in~\eqref{eq:f1} and the term coming from $h$.
+
+\emph{First sum.} $\sum_a\K_{aa}^2=2g^2/n+4gt/n+\sum_a\mathsf d_a^2$.
+
+\emph{Second sum.} Since $B_0\uno=0$, we have $\K\uno=0$. Writing $\mathsf d=(\mathsf d_a)_a$,
+$\sum_{a,a'}\K_{aa}\K_{aa'}\K_{a'a'}=\mathsf d^\top\K\mathsf d$.
+
+\emph{Third sum.} $\sum_{a,a'}\K_{aa'}^3=-\sum_{i,i'}(B'G')_{ii'}^3-\sum_{s,s'}(BG)_{ss'}^3
++2\sum_{i,s}(bG)_{is}^3$. Let $q=bBG$, so that $bG=b+q$ and
+\[
+ \sum_{i,s}(bG)_{is}^3=\sum b^3+3\sum b^2q+3\sum bq^2+\sum q^3 ,
+\]
+where the sums on the right are over the entries and the powers are entrywise. By
+Lemma~\ref{lem:identidades}(d), $\sum b^3=\tau(g^2-1)/n$ and
+$\sum b^2q=\frac{g^2}{n^2}\uno^\top q\uno+\frac{1-g^2}{n^2}\tr(A^\top q)$. Now $\uno^\top q=0$ and
+$A^\top=mU-d\,b^\top$, so $\tr(A^\top q)=-d\tr(b^\top bBG)=-d\,t$. Since
+$(1-g^2)(1-\tau)=(1-2\tau)/(1-\tau)$,
+\[
+ \sum b^2q=-\frac{(1-2\tau)\,t}{(1-\tau)\,n}.
+\]

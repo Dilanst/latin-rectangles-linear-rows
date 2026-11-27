@@ -1,0 +1,49 @@
+\section{The good event}\label{sec:bueno}
+For $R\in\Lat_{m,n}$ with $m\ge2$ and a row $r$, let $R^{-r}\in\Lat_{m-1,n}$ be the rectangle formed by
+the other rows. We fix $c<1$ and put $M_0=1/(1-c)$, $\gamma_*=1-2^{-1/4}$, $a_c=\frac12(1-c)^2$ and
+\[
+ \G_m=\bigl\{R\in\Lat_{m,n}:\ |X_{ii'}(R)|\le a_cn-2\ \text{for all }i\ne i'\bigr\}.
+\]
+\begin{lema}[The good event]\label{lem:bueno}
+Let $n_G=40/(1-c)^2$. For $n\ge n_G$ and $1\le m\le cn$:
+\begin{enumerate}
+\item[(a)] $\mu_m(\Lat_{m,n}\setminus\G_m)\le n^2e^{-2a_c^2n}$;
+\item[(b)] if $R\in\G_m$, then $P_R$ has entries at most $M_0/n$,
+$\|P_R-U\|_{\rm op}\le1-\gamma_*$ and $\varepsilon_R\le\frac12$; if moreover $m\ge2$, the same holds
+for every $R^{-r}$.
+\end{enumerate}
+\end{lema}
+\begin{proof}
+Since $n\ge n_G$, we have $a_cn\ge20$, $\frac5{2n}\le\frac18a_c$ and $n\ge4c^2/(1-c)^2$, which is the
+threshold of Lemma~\ref{lem:entrada}(b).
+
+(a) Since $|X_{ii'}-(|S_i\cap S_{i'}|-\E\cod)|=md/(n(n-1))\le\frac12$, the event $|X_{ii'}|>a_cn-2$
+implies that the codegree deviates from its mean by more than $a_cn-\frac52>0$. By
+Proposition~\ref{prop:concentracion}, the symmetry between columns and $md\le n^2/4$, its probability
+is at most
+\[
+ 2\exp\bigl\{-4(n-1)\bigl(a_c-\tfrac5{2n}\bigr)^2\bigr\}\le2\exp\bigl\{-\tfrac{49}{16}(n-1)a_c^2\bigr\}
+ \le2e^{-2a_c^2n},
+\]
+because $49(n-1)\ge32n$. There are fewer than $n^2/2$ pairs of columns.
+
+(b) When a row is removed, $|S_i\cap S_{i'}|$ decreases by $0$, $1$ or $2$, and $m^2/n$ decreases by
+$(2m-1)/n<2$; hence $|X_{ii'}(R^{-r})-X_{ii'}(R)|\le2$. Thus, on $\G_m$, both $R$ and every $R^{-r}$
+satisfy $|X_{ii'}|\le a_cn$ for all pairs, and then $F\le n^2\cdot a_c^2n^2=c_1n^4$ with
+$c_1=(1-c)^4/4$. Lemma~\ref{lem:entrada}(b) gives the rest, because $R^{-r}$ has $m-1\le cn$ rows.
+\end{proof}
+
+\begin{lema}[Bounds for every rectangle]\label{lem:brutas}
+For every $R\in\Lat_{m,n}$ with $0\le m\le cn$, we have $-g/2\le Y_R\le M_0(1+\frac12\log n)$ and
+$\varepsilon_R\le M_0^3$.
+\end{lema}
+\begin{proof}
+By the theorem of Egorychev and Falikman~\cite{egorychev,falikman}, $\per P_R\ge n!/n^n$, that is,
+$\per M_R\ge n!\,(d/n)^n=D_me^{-g/2}$. By Brégman's theorem~\cite{bregman}, $\per M_R\le(d!)^{n/d}$,
+because every row of $M_R$ sums to $d$. Since $d!\le e\sqrt d\,(d/e)^d$ and $n!\ge(n/e)^n$,
+\[
+ \frac{\per M_R}{n!\,(d/n)^n}\le\bigl(e\sqrt d\,\bigr)^{n/d}\le\exp\bigl\{M_0(1+\tfrac12\log n)\bigr\},
+\]
+because $n/d\le M_0$. Finally, $\varepsilon_R\le\|B\|\tr B\le g^3$ by Lemma~\ref{lem:identidades}(c)
+and (e), and $g\le M_0$.
+\end{proof}

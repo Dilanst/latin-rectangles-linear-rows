@@ -1,0 +1,86 @@
+\subsection{The coefficient of the rook predictor error}
+\label{ap:sec-identidad}
+\paragraph{Matrix notation.} Let $D$ be a real matrix of order $k$ with unit line sums (a doubly
+stochastic matrix when $D\ge0$) and $b=D-U_k$, so that $b\uno=0=b^\top\uno$, and assume
+$\|b\|_{\rm op}<1$. Positivity of $D$ is used only for the description of $\bar e$ as a projection in
+Lemma~\ref{ap:d1}. Let $G=(I-B)^{-1}$, $G'=(I-B')^{-1}$, $\sfP=BG=G-I$, $\sfP'=B'G'=G'-I$, $W=bG=G'b$
+and $Y=W-b=b\sfP=\sfP'b$. From here to the end of the appendix, the sans-serif letters $\sfP$ and $\sfp$
+denote these matrices and their diagonals; they are not the scaling $P$ or the rook point $p$. For a
+square matrix $M$, $\dg M$ is the vector of its diagonal entries; let $d=\dg B$, $d'=\dg B'$,
+$\sfp=\dg\sfP$, $\sfp'=\dg\sfP'$, $u=\sfp-d$, $u'=\sfp'-d'$, $\tau_1=\tr B$, $t_1=\tr\sfP$,
+$t_2=\tr\sfP^2$ and $j_0=t_1-\tau_1$. For vectors $x,y$ and a matrix $M$, $x^\top My$ is the ordinary
+sum; $\sum$ alone denotes the sum over the $k^2$ pairs (row, column), with powers and products taken
+entrywise (for instance $\sum W^3=\sum_{x,s}W_{xs}^3$). The relations
+\begin{equation}\label{eq:ap-rel}
+ \begin{gathered}
+ G\uno=G'\uno=\uno,\qquad\uno^\top W=0=W\uno,\qquad b^\top W=W^\top b=\sfP,\qquad Wb^\top=\sfP',\\
+ W^\top W=G\sfP,\qquad WW^\top=G'\sfP',\qquad G'W=WG
+ \end{gathered}
+\end{equation}
+follow from $B\uno=0$, from the push-through identity $bG=G'b$ and from $bGb^\top=G'B'=\sfP'$. In
+particular $\sum_sb_{xs}W_{xs}=\sfp'_x$, $\sum_xb_{xs}W_{xs}=\sfp_s$ and $\sum bW=t_1$.
+
+\begin{lema}[Matrix forms]\label{ap:formas}
+With the conventions of~\cite[Section~H.1]{m5} for $\mathfrak F$, recalled in the proof of
+Lemma~\ref{lem:phiT}, and with $\delta_1^*$ as in Section~\ref{ap:sec-delta}:
+\begin{itemize}
+\item[(a)] $\fe(kD)=kF_1+\frac12(t_1+2t_2+t_1^2)$, where
+$F_1=-\frac34(|\sfp'|^2+|\sfp|^2)-\frac12(\sfp'^\top\sfP'\sfp'+\sfp^\top\sfP\sfp)+\sfp'^\top W\sfp
+-\frac13\sum(\sfP'^3+\sfP^3)+\frac23\sum W^3$;
+\item[(b)] $\mathfrak F(kD)=t_2+\frac12j_0^2-\frac32j_0+kF_2$, where
+$F_2=-\frac34(|u'|^2+|u|^2)+u'^\top Wu-\frac12(u'^\top\sfP'u'+u^\top\sfP u)-\frac13\sum(\sfP'^3+\sfP^3)
++2\sum bY^2+\frac23\sum Y^3$;
+\item[(c)] $\delta_1^*(D)=-\frac1{12}+\frac32\tau_1+\frac12\tau_1^2-2t_1-\tau_1t_1+k\mathcal E_1$, where
+$\zeta'=G'd'-Wd$, $\zeta=Gd-W^\top d'$ and
+\begin{align*}
+ \mathcal E_1={}&\tfrac43\textstyle\sum b^3-2\sum b^2W-\frac12(|\zeta'|^2+|\zeta|^2)-\zeta'^\top b\zeta
+ +\frac12(\zeta'\cdot\sfp'+\zeta\cdot\sfp)\\
+ &-\tfrac12(\zeta'^\top b\sfp+\sfp'^\top b\zeta)+d'\cdot\sfp'+d\cdot\sfp-\tfrac14(|d'|^2+|d|^2).
+\end{align*}
+\end{itemize}
+\end{lema}
+\begin{proof}
+(a) Inverting by blocks, $\K=\bigl(\begin{smallmatrix}-\sfP'&W\\ W^\top&-\sfP\end{smallmatrix}\bigr)$, so
+$\dg\K=(-\sfp',-\sfp)$; substitute in the formula~\eqref{eq:f1} for $\mathfrak f(1)$. Moreover
+$\log h(s)=-\frac12\sum\log(1-s^2\lambda)$ over the eigenvalues $\lambda$ of $B$, and at $s=1$,
+$h''/h=(\log h)''+((\log h)')^2=t_1+2t_2+t_1^2$.
+
+(b) As in the proof of Lemma~\ref{lem:phiT}, kernels on $[k]\times[k]$ act on functions and are
+composed through the uniform measure, $(K_1f)(x)=\frac1k\sum_yK_1(x,y)f(y)$ and
+$(K_1K_2)(x,y)=\frac1k\sum_zK_1(x,z)K_2(z,y)$, and $\int$, $\iint$, $\langle\cdot,\cdot\rangle$ and
+$\tr$ are averages: $\int f=\frac1k\sum_xf(x)$, $\iint K_1=\frac1{k^2}\sum_{x,y}K_1(x,y)$,
+$\langle f_1,f_2\rangle=\frac1k\sum_xf_1(x)f_2(x)$ and $\tr K_1=\frac1k\sum_xK_1(x,x)$. Formula (b)
+depends on these normalizations. With them, a kernel with values $kM$ corresponds to the matrix $M$,
+and composing kernels is multiplying matrices. Thus $\mathsf Z=kb$, $A_R=kB'$, $A_C=kB$, $T_R=k\sfP'$,
+$T_C=k\sfP$, $U=kY$, $V=kW$, $j_R=ku'$, $j_C=ku$ and $j_0=\tr(B\sfP)=t_1-\tau_1$. The nine terms of
+$\mathfrak F$ are, in order: $\frac12j_0^2$; $\tr(T_R^2)=t_2$; $-\frac32j_0$;
+$-\frac34\sum_X\int j_X^2=-\frac34k(|u'|^2+|u|^2)$; $\langle j_R,Vj_C\rangle=ku'^\top Wu$;
+$-\frac12\sum_X\langle j_X,T_Xj_X\rangle=-\frac k2(u'^\top\sfP'u'+u^\top\sfP u)$;
+$-\frac13\sum_X\iint T_X^3=-\frac k3\sum(\sfP'^3+\sfP^3)$; $2\iint\mathsf ZU^2=2k\sum bY^2$; and
+$\frac23\iint U^3=\frac23k\sum Y^3$.
+
+(c) With $D=\frac1k+b$: $q_x=\frac1k+d'_x$, $q_s=\frac1k+d_s$, and
+$\mathsf G_D(e,e)-2=\sfp'_x+\sfp_s-2W_{xs}-\frac1k$ for $e=(x,s)$. Since $\K\uno=0$ and
+$\uno^\top q=2+2\tau_1$, $\theta^{(1)}=-\mathsf G_Dq$ equals
+$-\zeta'_x-\frac{1-\tau_1}{2k}$ on the row $x$ and $-\zeta_s-\frac{1-\tau_1}{2k}$ on the column $s$; hence
+$\sigma_{xs}=-\zeta'_x-\zeta_s-\frac{1-\tau_1}k$. Also $\sum_x\zeta'_x=\sum_s\zeta_s=\tau_1$
+by~\eqref{eq:ap-rel}.
+Using $\sum b=0$, $\sum b^2=\tau_1$, the zero line sums of $b$ and $W$, and the sums of $b\,W$ above, the
+four sums in $\delta_1^*$ are
+\begin{align*}
+ \tfrac43k\textstyle\sum D^3={}&\tfrac43+4\tau_1+\tfrac43k\textstyle\sum b^3,\\
+ -\tfrac14k\textstyle\sum_aq_a^2={}&-\tfrac12-\tau_1-\tfrac k4(|d'|^2+|d|^2),\\
+ -\tfrac12k\textstyle\sum D\sigma^2={}&-\tfrac12-\tau_1+\tfrac12\tau_1^2-\tfrac k2(|\zeta'|^2+|\zeta|^2)
+ -k\zeta'^\top b\zeta,
+\end{align*}
+\begin{multline*}
+ \tfrac12k\textstyle\sum(D\sigma+2D^2)(\mathsf G_D(e,e)-2)=-\tfrac12-\tfrac12\tau_1-2t_1-\tau_1t_1\\
+ +\tfrac k2\bigl[\zeta'\cdot\sfp'+\zeta\cdot\sfp+2(d'\cdot\sfp'+d\cdot\sfp)-4\textstyle\sum b^2W
+ -\zeta'^\top b\sfp-\sfp'^\top b\zeta\bigr].
+\end{multline*}
+In the third line we use $\sum_e(\zeta'_x+\zeta_s)^2=k(|\zeta'|^2+|\zeta|^2)+2\tau_1^2$ and
+$\sum_eb_{xs}(\zeta'_x+\zeta_s)^2=2\zeta'^\top b\zeta$. In the fourth, $D\sigma+2D^2=D(2b-\omega+c_1)$
+with $\omega_{xs}=\zeta'_x+\zeta_s$ and $c_1=(1+\tau_1)/k$, together with
+$\sum b\,\omega\,W=\zeta'\cdot\sfp'+\zeta\cdot\sfp$ and
+$\sum b\,\omega\,(\sfp'_x+\sfp_s)=\zeta'^\top b\sfp+\sfp'^\top b\zeta$. Add $\frac1{12}$ and the four sums.
+\end{proof}
